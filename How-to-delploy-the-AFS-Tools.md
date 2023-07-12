@@ -17,8 +17,14 @@ To install the AFS tools proceed as follow:
 1. Get the archive com.arcadsoftware.tools_XXX.jar, where XXX is the tools version number provided with your application. Notes that the tools version number is **not** the same as the application one.
 1. Create a folder under the home directory of your application, by convention we use the folder name /tools.
 2. Copy the JAR archive into this folder.
+3. Execute the following java command:
+
+`java -jar com.arcadsoftware.tools_XXX.jar`
+
+This command will deploy the tools script according to your host exploitation system.
 
 If another version of the tools are already installed you can uninstall them before the installation of the new ones, or delete the folder containing them. The new installation will override the tools scripts so in any case the older archive will not be used anymore.
+
 # Uninstallation of the tools
 
 The AFS tools may include legavy and insecure programs which may be exploited during an attack against your installation. So we recommend to uninstall them as soon as their presence is not required any more. If necessary they may be reinstalled with one of the above procedures.
