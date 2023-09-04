@@ -1,0 +1,305 @@
+Metadata Entities define the structure and relationships between data Resources provided by the Metadata project management services. They contain attributes and associations (links). These three elements can have specific properties that modify the behavior of the management resources.
+
+### Entity definition
+
+**Entity type**
+
+An entity is defined by its "type" which is a unique keyword in the application, it identifies one and only one entity in the application.
+
+The type of an entity cannot be empty and a certain number of keywords are prohibited (see the list of [atomic types](#elementary-types) below). As the type identifies the entity it must represent the meaning of this one, it is advised that it be explicit and rather short, because it is a value which is often used.
+
+In addition to the elementary attribute types (see [Elementary types](#elementary-types)) the following keywords cannot be used as a type:
+
+- "id", "type", "link" and "entity"
+- "bean", "list" and "val"
+- "none" and "null"
+- Any numeric representation (e.g. "-234").
+
+It is also forbidden to use spaces and other punctuation characters. The only exception are types starting with the string "list/", these types get special treatment (like a global download service) and are reserved for enumeration definition, i.e. fixed lists that do not vary over time.
+
+The underscore "_" character can be used but only inside the string, and it is not recommended because the underscores are duplicated in the XML streams returned by the REST services and this may cause decoding errors.
+
+**Entity Domains**
+
+The entity is used to represent data that will be served and managed by associated REST services. To identify the source of data relating to an entity, these services use the domain of the entity. Each domain is associated with a mapper (OSGi service) which will be able to use the information declared in the entity to load, create and modify the data it represents.
+
+For example, there is a domain (and mapper) associated with each JDBC DataSource declared in the system. If a "Customer" datasource is declared then a "JDBC:Customer" domain is immediately associated with it. Any entity claiming to belong to the "JDBC:Customer" domain will then be linked to a Table in the underlying database.
+
+Generally a single domain is sufficient to manage an application (this is also recommended). But it is quite possible to see several domains cohabiting in the same application.
+
+**Other properties**
+
+In addition to its type, an entity is characterized by a version number which makes it possible to identify the current revision of the entity and a date indicating the date of the last modification of the entity. Each modification of the entity is not necessarily linked to an increment of its version number.
+
+Each entity can have access criteria, making it possible to condition the creation, modification, deletion, reading and selection of data. These criteria are expressed in the form of conditions that are applied to the data before each operation. generally these conditions are based on the possession of a specific access right by the current user.
+
+Three final properties are:
+
+- **readonly** defines whether the data is accessible in read-only mode (in this case the access criteria relating to creation, modification or deletion are useless.
+- **lockable** indicates that the data can be locked by a user. Locked data can only be modified by the user who locked it until he unlocks it or, depending on the implementation, until a certain period of time has elapsed.
+- **groupType** indicates the entity represents "group type" data, which may contain a set of other data. in this case this property designates the entity type of the contained elements.
+
+Added to this is a set of miscellaneous and mostly optional properties. Called metadata, they make it possible to add functionalities, or to modify the behavior of certain services. Here is some entity-related metadata:
+
+- **autolink**: (boolean) indicates that the entity automatically generates associations to any entity that defines an association to the first (allowing to generate reciprocal associations automatically).
+- **reverseLink**: (boolean) indicates that the entity automatically generates a "reverse reference" type association to all entities that have an attribute referencing the first entity.
+- **updatable**: (boolean) indicates that the entity is timestamped, the date of the last modification of a data is saved with it.
+- **binary**: (string) indicates that a document (managed by binary file download service) can be associated with any data. The metadata value indicates the category (i.e. folder on disk) where these documents are stored.
+
+For the needs of JDBC mapping, other meta are added:
+
+- **table**: designates the table to associate with the entity.
+- **idcol**: designates the primary key of this table (auto-incremented integer type).
+- **deleteCol**: optionally designates the column used to record a logical deletion.
+- **updateCol**: designates the name of the column recording the date (timeStamp) of the last modification of the data.
+- **colPrefix**: not implemented...
+- **lockCol**: not implemented...
+- **lockDateCol**: not implemented...
+- **groupTable**: not implemented...
+- **groupMinCol**: not implemented...
+- **groupMaxCol**: not implemented...
+
+**Declaration of an entity**
+
+Entity definitions are stored in an XML file located in a bundle or on disk in the files/entities/ folder located in the application installation folder. Each file can define one or more entities.
+
+### Entity Attributes
+
+Attributes define various properties of the underlying data. Each attribute is identified by a unique (alphanumeric) code within the same entity. The attribute also specifies the "type" of the property value. This type can be an atomic type, see the list below, or a reference to another entity. in this case it is equal to the type of the entity.
+
+NB: The code values follow the same limitations as the "type" (the same keywords are prohibited, see #Type of an entity, punctuation characters are all prohibited, even the underscore and the slash). Only names elementary types can be used as an attribute code even if it is not recommended, but it is quite possible to use an entity type name as an attribute code.
+
+The type of the attribute is parameterized by two properties length and precision which define the characteristics of the data according to the type. an attribute also has the following properties:
+
+- **readonly** (boolean) indicates that the value cannot be changed by users.
+- **test** contains Groovy code executed when a value is accessed or modified.
+- **name** represents the label of the tetl attribute that can be presented to the user, this property, if it is absent from the declaration, is generated as translatable data.
+
+The label (**name**) of an attribute can be loaded from the Translatable Properties service. In the "entities.properties" file, it is obtained by the key: `<entity type>.<attribute code>`
+
+Meta data is added to these properties:
+
+- **logs**: indicates that any value modification of this attribute must be logged by the "log" entity.
+- **colrank**: gives a placement order for the attribute in the tabular representations.
+- **colsize**: gives an indicative size (in "pixel") for tabular representations.
+- **visible**: indicates whether the attribute should be presented in a tabular representation by default.
+- **reverseLink**: automatically generates a "reverse reference" type association on the entity that is referenced by this attribute.
+- **col**: as part of the JDBC mapper this meta indicates the name of the column that stores this attribute in the table associated with the entity.
+- **crypt**: (string, the current implementation only support "mapper".) Indicates that the data should be encrypted in the store. Data encryption/decryption is the responsibility of the mapper associated with the entity's domain. The use of this metadata has an impact on the use of the data in the selection criteria, being encrypted the tests of equality or more generally of comparison with another data (not encrypted) no longer has any meaning.
+
+**Elementary types**
+
+Are called elementary type, or atomic, any type which is not the type of an entity. here is the list of basic types and how they are handled:
+
+- **boolean**: 0/1 binary format.
+- **integer**: integer format, Length = maximum value (0 if unlimited)
+- **range**: integer format, Length = Max value, Precision = Min value. If Max < Min then no upper limit.
+- **float**: real number format, Length = max value, Precision = max precision.
+- **date**: date format, Precision < 0 for dates representing days (hour = 0) and > 0 for dates representing only Hours.
+- **string**: character string format, Length = maximum size. If Length is less than or equal to 0 then the string size is unlimited.
+- **translate**: this type does not match any actual data. The value of this attribute is determined according to the language of the current user and a code built from the data type. See Translatable data.
+- **icon**: integer format, Length = series number. Uses a dedicated web service to load an image that graphically represents an enumerated value.
+- **url**: character string with a particular format (not implemented).
+
+Beyond these elementary types any type which is not a reference to an entity is considered as an integer if **precision** > 0. In this case the value of the attribute is guaranteed to be greater than or equal to **precision**. If **length** > **precision** then the value is guaranteed to be less than or equal to **length**. Otherwise the value is considered as a string and if **length** > 0 then this string is truncated at the designated **length**.
+
+### The Associations (Links) of an entity
+
+Associations define relationships between two entities. The associations are oriented, ie to represent a relation which would link 2 entities in both directions, each of these entities must declare the association.
+
+An association is identified by a code that is unique within the entity. The code of an association cannot be the same as the code of an attribute of the same entity, otherwise the association will not be accessible either by REST services or in reference chains.
+
+The association also has a type which is the type of the target entity. As well as access criteria on creation or selection operations.
+
+As for attributes each association has a label (name) which can be automatically generated from the translatable properties service. In the "entities.properties" file, it is obtained by the key: `<entity type>.link.<attribute code>`
+
+In addition the following metadata can be assigned to an association:
+
+- **reverseLink**: means an association is actually a reverse reference. The value of this metadata designates the attribute of the target entity that serves as a reference.
+- **table**, **sourceCol** and **destCol** designate, within the framework of an entity linked to a JDBC domain, the joining table as well as the columns used to identify the source and target entities of the association.
+
+**Declaration of an association**
+
+- **code**: Relationship name
+- **type**: Type of the entity returned by the relationship
+- **sourceCol**: name of the column of the association table which will be linked with the primary key of the table in which the link is declared
+- **destCol**: name of the chaining column between the association and the table defined by the type of entity
+- **table**: association table name
+
+**Declaration of a simple relation**
+
+Initial scheme:
+
+- Consider a table TABLE A whose declared entity is entityA, having a Primary key is set to COLA_ID.
+- Consider a table TABLE B whose declared entity is entityB, having a Primary key set to COLB_ID and referencing TABLE A by column COLB_COLA_ID whose declared attribute is attribute_entityA.
+
+Declaration of the link:
+
+The link is declared in the entity entityA and allows, from a record in table A, to reread all the linked records in table B.
+
+It will have the following form:
+
+```xml
+<link type="entityB" 
+    code="MyBEntities" 
+    readonly="false">
+    <metadata>
+        <reverseLink>attribute_entityA</reverseLink>
+    </metadata>
+</link>
+```
+
+Where:
+
+- **type** is the name of the "referencing" entity (in our case entityB),
+- **code** is the name you want to give to the relation,
+- **reverseLink** is the attribute name of the "referencing" entity that defines the referencing (in our case: attribute_entityA)
+
+### Entity manipulation API
+
+The following class implements the notion of entity: `com.arcadsoftware.metadata.MetaDataEntity`
+
+To obtain an entity defined on the system, the static method "getEntity(String type)" is used. For example, to obtain the "incident" entity, we use the following code:
+
+```java
+MetaDataEntity incidentEntity = MetaDataEntity.getentity("incident");   //$NON-NLS-1$
+```
+
+If the "incidentEntity" variable is null then the corresponding entity is not declared on the system. From this variable you can access the information declared by the entity (list of attributes, associations, etc.) but you can also manipulate the data linked to it using the methods starting with "data".
+
+Thus the following code is used to retrieve all the "incidents" accessible to the system:
+
+```java
+BeanMapList indidentsList = incidentEntity.dataSelection();
+```
+
+A bundle wishing to manipulate an entity only has the "com.arcadsoftware.metadata" package to import. Obtaining the entity requires a call to an entity registry (implemented in the "com.arcadsoftware.metadata.registry.xml" bundle) which keeps in memory all the entities declared on the system.
+
+**Notion of "reference line"**
+
+A reference is an attribute whose type is the type of another entity. Its value is therefore a reference (usually an ID) of a data of this entity. The system allows to bind the attributes to load, and manipulate the values of the attributes of the referenced entity. To do this, use the list of codes allowing access to the desired value, connected by dots ".".
+
+So `user.civility.label` designates the "label" attribute of the referenced entity via the "user" then "civility" attribute.
+
+The "getReferenceLine" method of the MetaDataEntity class makes it possible to decode such a path. The result of this method provides access to the terminal attribute. Thus all services that use attribute codes (such as selection services) allow the use of reference lines to load linked data in 1 call.
+
+**Java client access API**
+
+The Client REST can load entities and access data using the class: `com.arcadsoftware.metadata.client.DataAccess`
+
+This class is used to list, read, create, modify or delete data. It also allows you to load an entity, properties files for translation or binary files. For this the client program only needs the "com.arcadsoftware.beanmap" and "com.arcadsoftware.metadata" bundles.
+
+On the client side, the MetaDataEntity class is accessible, the code below illustrates the loading of the "incident" entity:
+
+```java
+MetaDataEntity incidentEntity = new DataAccess(activator,"http://localhost:5252/","admin@quadra","quadra").getentity("incident");
+```
+
+You can also use the data* methods they relly on the DataAccess object which generated the entity object. Note that for most data manipulations the entity itself is not required, only knowledge of its "type" and the codes of these attributes is sufficient. The results take the form of BeanMaps.
+
+### Example of a simple entity
+
+The example below describes the "right" entity as declared by the "com.arcadsoftware.metadata.rights" bundle:
+
+```xml
+<entity type="right" domain="mem:rights" readonly="true" version="1">
+    <attribute code="code" type="string" listable="true" />
+    <attribute code="name" type="translate" listable="true" />
+    <attribute code="category" type="rightcategory" listable="true" />
+</entity>
+```
+
+The domain that manages this entity is called "mem:rights" it is a mapper using a table in memory and loading the rights defined in XML files. This is a special map exclusively reserved for storing access rights.
+
+Access rights are data that cannot be modified by the user (hence the readonly="true" property).
+
+This entity defines 3 attributes:
+
+- a "code" attribute whose values are character strings.
+- a "name" attribute of type "translate". the translate type is special. The values of this attribute will be stored in a properties file and it will be injected into the data on demand depending on the language of the user.
+- a "category" attribute which is a reference to another entity whose type is "rightcatergory".
+- The "listable" option indicates that all these attributes are by default returned in the result lists when a selection is made.
+
+### Entities right management
+
+Each entities may define the user access Rights required to perform any operation on them. Basically there is 5 kind of access management by the entities: The **List** access, the **Read** access, the **Creation** access, The **Update** access and the **Delete** access, each one corresponding to a specific web-service call:
+
+- **List** correspond to a GET on /data/{type}
+- **Read** correspond to a GET on /data/{type}/{id}
+
+Move over each Attributes may define a specific **Read** and **Update** access right, and the Links may define **Create** and **List** access Rights.
+
+**Declaration**
+
+To declare the access rights, the Entity declaration file (entities.xml) must contain an `<rights>` tag. This tag must be placed under the `<entity>`, the `<attribute>` or the corresponding `<link>` tag. This tag may contain the following sub-tags: `<create>`, `<delete>`, `<list>`, `<read>` and `<delete>` tag. Each one of these tag will contain an XML representation of ISearchCriteria. This expression represent the contition that the currently connected user and the acceded data must fulfill in order to perform the corresponding operation.
+
+Most of the time this search criterion will be limited to the verification of a specific Right number, this test imply the usage of the ISearchCriteria "hasright", in xml:
+
+```xml
+<create>
+    <hasright attribute="." right="666" />
+</create>
+```
+
+Where, "." stand for "the currently connected user, and 666 is the specific access Right declared in one of the rights.xml files somewhere on the platform. This declaration imply that only the users associated to the right number 666 will be allowed to create data from the corresponding entity.
+
+Much more complicated test may be performed, for instance some operation may required multiple access Rights in that case the list of "hasright" criteria will wrapped by a `<and>` criterion. On the other hand, an `<or>` criterion may be used if only one Right of the list is required to perform the operation:
+
+```xml
+<delete>
+    <and>
+        <hasright attribute="." right="666" />
+        <hasright attribute="." right="667" />
+    </and>
+</delete>
+```
+
+This example, allow the deletion of this entity only to the user associated to the 666 right and the 667 right. This means that the right 666 is enough to create new data, but require the right 667 to delete a data, the right 667 does not offer any privilege by itself.
+
+```xml
+<update>
+    <or>
+        <hasright attribute="." right="666" />
+        <hasright attribute="." right="667" />
+    </or>
+</update>
+```
+
+Here a user with only the right 667, or either the right 666, can modify a data.
+
+Any other ISearchCriteria may be used into the access right test, the attributes and links used in this test will be those currently stored into the database when the operation is performed.
+
+For instance:
+
+```xml
+<list>
+    <or>
+        <hasright attribute="." right="668" />
+        <istrue attribute="public" />
+    </or>
+</list>
+```
+
+If the current user is associated to the Right number 668, he/she can list any data stored into the database, a user without this right will only be able to see the ones with the attribute "public" set on true.
+
+**Usage**
+
+The access right are used only in the web-services /data, the Java API do not check these rights. So specific implementations which may be subordinate to the entities Rights must manually include this access rights into the Mapper requests.
+
+Some MetaDataEntity API methods may be used to work with access rights:
+
+- The method **MetaDataEntity.hasRights()** returns true if this entity define any access rights.
+- The methods **MetaDataEntity.canCreate(...)**, **canList(...)**, **canRead(...)**, **canDelete(...)** and **canUpdate(...)** may be used to check if a IConnectionUserBean is allowed to perform the corresponding operation on this entity. Note that depending on the rights declaration this may require to perform a call to the database, if this call may be avoided it is.
+- The methods **MetaDataEntity.getRightCreate()**, **getRightDelete()**, **getRightList()**, **getRightRead()** and **getRightUpdate()** return the corresponding access right in as an ISearchCriteria which may be combined to another condition to perform a more complex operation. To be able to combine these condition you will have to use one of the mapper method which accept a IConnectedUserBean object to be able to set the actual current user.
+
+**Fallback rules**
+
+You do not have to declare all kind of Access right. First of all all modification related right are superseded by the value of the property "readonly" of the Entity or the Attribute.
+
+- If the **Create** access right is not defined then the Update Access Right is used, if this right is not defined then the Read Access right is used.
+- If the **Delete** access right is not defined then the Update Access Right is used, if this right is not defined then the Create Right is used and if this right is not defined then the Read Access right is used.
+- If the **List** access right is not defined then the Read Access Right is used (AFS version 2023.7.0+, no fallback if older versions).
+- If the **Read** access right does not have any fallback.
+- If the **Update** access right is not defined then the Create Access Right is used, if this right is not defined then the Read Access right is used.
+
+If the is no fallback defined the the operation is authorized.
