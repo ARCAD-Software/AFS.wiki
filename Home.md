@@ -1,6 +1,6 @@
 ARCAD Foundation Services, or AFS in short, is a service oriented framework built upon [OSGi](https://www.osgi.org/) and [Restlet](https://restlet.talend.com/) frameworks. The objective of AFS is to provide a common development base reusable by all software developed by [ARCAD Software](https://www.arcadsoftware.com/).
 
-The main modules provided by AFs allow to manage the differents aspects of the application:
+The main modules provided by AFS allow to manage the differents aspects of the application:
 
 * A database interface abstraction allow to manage different type of BDMR in the same application.
 * The data access is provided through a dynamic, declarative and extensible Data Mapping model.
