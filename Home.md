@@ -6,7 +6,7 @@ The main modules provided by AFS allow to manage the differents aspects of the a
 * A [database](https://github.com/ARCAD-Software/AFS/wiki/Work-with-Database) interface abstraction allow to manage different type of BDMR in the same application.
 * The [data access](https://github.com/ARCAD-Software/AFS/wiki/Metadata-Entities) is provided through a dynamic, declarative and extensible Data Mapping model.
 * Then some [REST API](https://github.com/ARCAD-Software/AFS/wiki/REST-Web%E2%80%90Services) can be built on top of the libraries provided.
-* The Application users and access rights is also directly managed by AFS.
+* The [Application users](https://github.com/ARCAD-Software/AFS/wiki/User-Management) and access rights is also directly managed by AFS.
 
 The framework also provide some other APIs, such as:
 
