@@ -1,3 +1,5 @@
+# User Actions Log
+
 ## Introduction
 
 The User Actions Log is a special log usable to record the users' actions into a dedicated file or in a the database. This service is implemented into the bundle **com.arcadsoftware.server.action.log**. It is based on the OSGi Event service and listen the event topic: com/arcadsoftware/user/action.
