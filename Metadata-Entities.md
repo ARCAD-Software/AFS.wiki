@@ -87,7 +87,7 @@ Meta data is added to these properties:
 - **col**: as part of the JDBC mapper this meta indicates the name of the column that stores this attribute in the table associated with the entity.
 - **crypt**: (string, the current implementation only support "mapper".) Indicates that the data should be encrypted in the store. Data encryption/decryption is the responsibility of the mapper associated with the entity's domain. The use of this metadata has an impact on the use of the data in the selection criteria, being encrypted the tests of equality or more generally of comparison with another data (not encrypted) no longer has any meaning.
 
-**Elementary types**
+**<span id="elementary-types">Elementary types</span>**
 
 Are called elementary type, or atomic, any type which is not the type of an entity. here is the list of basic types and how they are handled:
 
