@@ -157,14 +157,19 @@ Any sub-folder will be accessible through the HTTP server. So any file like: `/w
 
 **Default web-root folder**:
 
-If multiple fragment are attached to the **com.arcadsoftware.server.web bundle**, or if the /web folder containt multiples suc-folders. You can define one of these sub-folder as the default "webroot', to do so add the corresponding property to the OSGi configuration, see Web Pages bundle configuration.<!--- INTERNAL LINK SERVER CONF --> If you don't, the first loaded sub-folder will duplicated as the / URL. To avoid this set an empty value to the configuration property.
+If multiple fragment are attached to the **com.arcadsoftware.server.web bundle**, or if the /web folder containt multiples sub-folders. You can define one of these sub-folder as the default "webroot', to do so add the corresponding property to the OSGi configuration. If you don't, the first loaded sub-folder will duplicated as the / URL. To avoid this set an empty value to the configuration property.
+
+**OSGi Configuration**:
+
+
+TODO !!! 
+
 
 **Remarks**:
 
 - The static resources are by default attached to the "not secured" part of the web-service, i.e. an authentication is not required to access to theses resources. But you can switch to the secure branch by setting the configuration property (see Web Pages bundle configuration<!--- INTERNAL LINK SERVER CONF -->).
 - As the sub-folder name is used as a part of the path of the URL, it may conflict with other web services so this folder name must be unique.
 - If you define a "webroot" folder (see Web Pages bundle configuration<!--- INTERNAL LINK SERVER CONF -->) the conflict name will concern all the static resources of this folder.
-- The REACT script must be compiled with the option "INLINE_RUNTIME_CHUNK=false".
 
 **Errors management**:
 
