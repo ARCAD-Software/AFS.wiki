@@ -163,13 +163,17 @@ If you what to integrate the static bundle as a sub-path of an existing web-serv
 
 For instance, let say that there is a classical web service named /test, and for some reasons I want to integrate a static graphical interface for this service to the URL /test/ui/. If a put my static pages in the folder path:
 
+```text
  /web/test/ui/
               index.html
+```
 
 The "test" sub-folder will be in routing conflict with the /test web-service ! To do so I have to create a sub-folder named test.ui, as follow:
 
+```text
  /web/test.ui/
               index.html
+```
 
 Here there will not have any static folder "test" routed only a "test/ui" path, and there will not have any routing conflict.
 
