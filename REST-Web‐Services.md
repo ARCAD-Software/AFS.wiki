@@ -143,27 +143,45 @@ Note that the **ProgressMonitoredRestlet** class implement the **Closeable**, th
 
 Or How to integrate a static web-site into the REST oriented web-service HTTP Server...
 
-The AFS bundle **com.arcadsoftware.server.web** implement a mechanism that allow any fragment to serve a static web site under the Web-Service HTTP Server.
+The AFS bundle **com.arcadsoftware.server.web** implement a simple mechanism that allow any fragment to serve static web pages under the Web-Service HTTP Server.
 
 To do so the fragment just nee to be a fragment of this bundles, with the following line in its MANIFEST.MF:
 
 ```text
-Fragment-Host: com.arcadsoftware.server.web;bundle-version="1.0.2"
+Fragment-Host: com.arcadsoftware.server.web;bundle-version="[1.0.0,2.0.0)"
 ```
 
-And include in its class path a **/web** folder.
+And include a **/web** folder. Any sub-folder will be accessible through the HTTP server. So any file like: `/web/tests/test.html` will be accessible through an URL like: `http://localhost:5252/tests/test.html`
 
-Any sub-folder will be accessible through the HTTP server. So any file like: `/web/tests/test.html` will be accessible through an URL like: `http://localhost:5252/tests/test.html`
+**Default web-root folder and sub-folders**:
 
-**Default web-root folder**:
+If multiple fragment are attached to the **com.arcadsoftware.server.web bundle**, or if the /web folder contain multiples sub-folders. You can define one of these sub-folder as the default "webroot', to do so add the corresponding property to the OSGi configuration. If you don't, the first loaded sub-folder will duplicated as the / URL. To avoid this set an empty value to the configuration property.
 
-If multiple fragment are attached to the **com.arcadsoftware.server.web bundle**, or if the /web folder containt multiples sub-folders. You can define one of these sub-folder as the default "webroot', to do so add the corresponding property to the OSGi configuration. If you don't, the first loaded sub-folder will duplicated as the / URL. To avoid this set an empty value to the configuration property.
+You have to be careful with the sub-folder names, and the root sub-folder content, as they may interfere with the other Web-services.
+
+If you what to integrate the static bundle as a sub-path of an existing web-service you have to name your folder just like the web-service path, plus the sub-folder name, all folder names separated with dot (.) instead onf slash (/).
+
+For instance, let say that there is a classical web service named /test, and for some reasons I want to integrate a static graphical interface for this service to the URL /test/ui/. If a put my static pages in the folder path:
+
+ /web/test/ui/
+              index.html
+
+The "test" sub-folder will be in routing conflict with the /test web-service ! To do so I have to create a sub-folder named test.ui, as follow:
+
+ /web/test.ui/
+              index.html
+
+Here there will not have any static folder "test" routed only a "test/ui" path, and there will not have any routing conflict.
 
 **OSGi Configuration**:
 
+The configuration of the Server Web bundle is located in the file **com.arcadosftware.server.web.cfg** or in the section **[ Web ]** section of the file  osgi.cm.ini.
 
-TODO !!! 
+There is three parameters:
 
+* **disabled** (Boolean): Set this parameter to _true_ to completely disabled the web resources access on this server. Default value is _false_.
+* **secure** (Boolean): If this parameter is set to true, the static Web resources is put in the web-server part, which requires a user authentication before to access to the resources. As the Web front-end program generally offers in the interface to manage the authentication of the user (i.e. a connection dialog), the static resources themselves must be accessible without a user authentication. It depends on the way the web front-end program is implemented and should not be modified in the production environment. The default value is _false_.
+* **webroot** (String): Generally, the first folder defined as a container of static web resources is defined as the default web path (i.e. the root in the URL path, "/"). If more than one folder is defined, this default path may be randomly selected depending on the installation. Setting an empty value to this parameter disable the "root path" of any static web resource container.
 
 **Remarks**:
 
