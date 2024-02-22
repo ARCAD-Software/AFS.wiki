@@ -169,14 +169,151 @@ Each search criteria is represented by a Java Class and used in the java code, i
 
 **not**
 
+Represent the negation of the contained condition.
+The value of this condition is the reciprocal of the value of the contained element.
+
+* XML: <not> ... </not>
+* JSON: { "not": ... }
+* Textual 1: not ...
+* Textual 2: ! ...
+
 **or**
 
+Define a conjunctive set of conditions.
+The content of this element is a sequence of conditions, its value is true if at least one of these condition is true.
+
+* XML: <or> ... </or>
+* JSON: { "or": [...] }
+* Textual 1: ... or ...
+* Textual 2: ... | ...
+
 **and**
+
+Define a disjunctive set of conditions.
+The content of this element is a sequence of conditions, its value is true if and only if all of these condition are true.
+
+* XML: <and> ... </and>
+* JSON: { "and": [... ] }
+* Textual 1: ... and ...
+* Textual 2: ... & ...
+
+### Constants criteria
+
+**true**
+
+Represents a boolean constant true value. Used in a selection operation, this value is identical to an empty selection constraint, all results will be selected.
+
+* XML: <true/>
+* JSON: { "constant": "true" }
+* Textual 1: true
+
+**false**
+
+Represents a boolean constant false value.
+
+* XML: <false/>
+* JSON: { "constant": "false" }
+* Textual 1: false
+
+**constant**
+
+Represents a boolean constant value. Its value is defined by its unique parameter which value may be "false" or "true".
+
+* XML: <constant>...</constant>
+* JSON: { "constant": "..." }
+* Textual 1: true / false
+
+### Attributes value testing
+
 
 
 ### Specific criteria
 
+**idequal**
 
+Test the internal ID against the given value.
+
+The parameter "id" (integer) is required and defines a constant numerical, positive, value, representing the internal ID to test.
+
+* XML: <idequal id="0"/>
+* JSON: { "idequal": { "id": 0 } }
+* Textual: id = 0
+
+**hasright**
+
+Test if the current, or the given, user possess the given access Right number.
+
+The parameter "attribute" if used define the Entity attribute to be used to perform the test. It must 
+refer to an "user" entity element.
+
+This "attribute" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+The parameter "right" (integer) defines the access Right number (ID) to test.
+
+The parameter "param" (integer) can be used with a access right using a parameter value, the test will be a success if and only if the user possess the corresponding right with this parameter value.
+
+* XML: <hasright attribute="x" right="0" param="0"/>
+* JSON: { "hasright": { "attribute": "x", "right": 0, "param": 0 } }
+* Textual: 
+
+**currentuser**
+
+Compares the value of an attribute of the element to select to the value of an attribute of the current user, or, failing that, to the ID of the current user.
+If used when the current user is not accessible this condition returns false.
+
+The optional parameter "userAttribute" defines which user attribute will be compared to the attribute to test. 
+If no attribute (USER) is specified then the identifier of the current user will be compared.
+This "attribute" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the <strong>user</strong> entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+The parameter "attribute" define the Entity attribute to be used to perform the test.
+This "attribute" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+* XML: <currentuser userAttribute="x" attribute="y"/>
+* JSON: { "currentuser": { "userAttribute": "x", "attribute": "y" } }
+* Textual: 
+
+**subst**
+
+This special criteria can be used as a place holder in a template document, or if the **code** parameter is set to one of the reserved code it can be replaced by the correspond access right test.
+
+The required parameter "code" (string) defines the substitution code that will be used to replace this criterion when evaluating the condition.
+
+Some reserved code may be used to substitute this condition with the corresponding access right test:
+
+* **_entity_.create**: refer to the creation right of the given entity.
+* **_entity_.update**: refer to the update right of the given entity.
+* **_entity_.list**: refer to the list right of the given entity.
+* **_entity_.read**: refer to the read right of the given entity.
+* **_entity_.delete**: refer to the delete right of the given entity.
+* **_entity_._attribute_.update**: refer to the update right of the given entity's attribute.
+* **_entity_._attribute_.read**: refer to the read right of the given entity's attribute.
+* **_entity_._link_.create**: refer to the create/delete right of the given entity's association link.
+* **_entity_._link_.list**: refer to the delete right of the given entity's association link.
+
+* XML: <currentuser userAttribute="x" attribute="y"/>
+* JSON: { "currentuser": { "userAttribute": "x", "attribute": "y" } }
+* Textual: 
+
+**pregen**
+
+This condition contain a hard coded condition, which must take into account the mapper syntax and 
+internal constraint. It must be reserved to very specific usages that may not be implemented by any 
+combination of other criteria.
+
+**Please note, this type of condition is not portable and should only be used locally, for very specific uses.**
+
+* XML: <currentuser userAttribute="x" attribute="y"/>
+* JSON: { "currentuser": { "userAttribute": "x", "attribute": "y" } }
+* Textual: 
 
 ## Entity manipulation API
 
