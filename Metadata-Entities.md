@@ -1,6 +1,10 @@
 Metadata Entities define the structure and relationships between data Resources provided by the Metadata project management services. They contain attributes and associations (links). These three elements can have specific properties that modify the behavior of the management resources.
 
-### Entity definition
+## Entity definition
+
+### Entities properties
+
+Each entities are defined by a set of properties, its type which identify the entity, dans a set of Metadata allowing to extends the definition.
 
 **Entity type**
 
@@ -87,7 +91,7 @@ Meta data is added to these properties:
 - **col**: as part of the JDBC mapper this meta indicates the name of the column that stores this attribute in the table associated with the entity.
 - **crypt**: (string, the current implementation only support "mapper".) Indicates that the data should be encrypted in the store. Data encryption/decryption is the responsibility of the mapper associated with the entity's domain. The use of this metadata has an impact on the use of the data in the selection criteria, being encrypted the tests of equality or more generally of comparison with another data (not encrypted) no longer has any meaning.
 
-#### Elementary types
+### Elementary types
 
 Are called elementary type, or atomic, any type which is not the type of an entity. here is the list of basic types and how they are handled:
 
@@ -103,7 +107,7 @@ Are called elementary type, or atomic, any type which is not the type of an enti
 
 Beyond these elementary types any type which is not a reference to an entity is considered as an integer if **precision** > 0. In this case the value of the attribute is guaranteed to be greater than or equal to **precision**. If **length** > **precision** then the value is guaranteed to be less than or equal to **length**. Otherwise the value is considered as a string and if **length** > 0 then this string is truncated at the designated **length**.
 
-### The Associations (Links) of an entity
+### The Associations (Links) of entities
 
 Associations define relationships between two entities. The associations are oriented, ie to represent a relation which would link 2 entities in both directions, each of these entities must declare the association.
 
@@ -155,7 +159,26 @@ Where:
 - **code** is the name you want to give to the relation,
 - **reverseLink** is the attribute name of the "referencing" entity that defines the referencing (in our case: attribute_entityA)
 
-### Entity manipulation API
+## Search Criteria representation
+
+The Search Criteria are used to apply a condition on Entiy elements. this may be used for data selection, validation of advanced conditions such as the expression of the access rights relative to the CRUD operations on datas. The current implementation offer a list of Search criteria for most of the common condition cases, this is is extended from time to time.
+
+Each search criteria is represented by a Java Class and used in the java code, it may also be expressed in XML, JSON and in a textual form.
+
+### Composed Criteria
+
+**not**
+
+**or**
+
+**and**
+
+
+### Specific criteria
+
+
+
+## Entity manipulation API
 
 The following class implements the notion of entity: `com.arcadsoftware.metadata.MetaDataEntity`
 
@@ -220,7 +243,7 @@ This entity defines 3 attributes:
 - a "category" attribute which is a reference to another entity whose type is "rightcatergory".
 - The "listable" option indicates that all these attributes are by default returned in the result lists when a selection is made.
 
-### Entities right management
+## Entities right management
 
 Each entities may define the user access Rights required to perform any operation on them. Basically there is 5 kind of access management by the entities: The **List** access, the **Read** access, the **Creation** access, The **Update** access and the **Delete** access, each one corresponding to a specific web-service call:
 
