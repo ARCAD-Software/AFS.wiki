@@ -407,19 +407,21 @@ The parameter "hours" define the hours to compare with (from 0 to 23). If a "val
 The parameter "minuts" define the minutes to compare with (from 0 to 59). If a "value" is specified then this parameter define a time shift, positive or negative, from the given date.
 
 * XML: 
-``` <before attribute="x" value="1970-01-01T00:00:00.0000Z" trunc="true" 
-           years="1" months="2" days="3" hours="4" minuts="5" /> 
+```xml
+ <before attribute="x" value="1970-01-01T00:00:00.0000Z" trunc="true" 
+         years="1" months="2" days="3" hours="4" minuts="5" /> 
 ```
 * JSON: 
-``` { "before": { "attribute: "x", 
-                  "value": "1970-01-01T00:00:00.0000Z", 
-                  "trunc": "true" , 
-                  "years": 1, 
-                  "months": 2, 
-                  "days": 3, 
-                  "hours": 4, 
-                  "minuts": 5 
-    }           } 
+```json
+ { "before": { "attribute: "x", 
+                "value": "1970-01-01T00:00:00.0000Z", 
+                "trunc": "true" , 
+                "years": 1, 
+                "months": 2, 
+                "days": 3, 
+                "hours": 4, 
+                "minuts": 5 
+  }           } 
 ```
 * Textual: ``` x << '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M ```
 
@@ -451,19 +453,21 @@ The parameter "hours" define the hours to compare with (from 0 to 23). If a "val
 The parameter "minuts" define the minutes to compare with (from 0 to 59). If a "value" is specified then this parameter define a time shift, positive or negative, from the given date.
 
 * XML: 
-``` <after attribute="x" value="1970-01-01T00:00:00.0000Z" trunc="true" 
-           years="1" months="2" days="3" hours="4" minuts="5" /> 
+```xml
+ <after attribute="x" value="1970-01-01T00:00:00.0000Z" trunc="true" 
+         years="1" months="2" days="3" hours="4" minuts="5" /> 
 ```
 * JSON: 
-``` { "after": { "attribute: "x", 
-                 "value": "1970-01-01T00:00:00.0000Z", 
-                 "trunc": "true", 
-                 "years": 1, 
-                 "months": 2, 
-                 "days": 3, 
-                 "hours": 4, 
-                 "minuts": 5 
-    }          } 
+```json
+ { "after": { "attribute: "x", 
+              "value": "1970-01-01T00:00:00.0000Z", 
+              "trunc": "true", 
+              "years": 1, 
+              "months": 2, 
+              "days": 3, 
+              "hours": 4, 
+              "minuts": 5 
+ }          } 
 ```
 * Textual: ``` x >> '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M ```
 
@@ -507,32 +511,35 @@ The parameter "beforehours"define the hours to compare with (from 0 to 23) as th
 The parameter "beforeminuts" define the minutes to compare with (from 0 to 59) as the higher limit of the instant interval. If a "before" parameter is specified then this parameter define a time shift, positive or negative, from the given date.
 
 * XML: 
-``` <between attribute="x" trunc="true" 
-           after="1970-01-01T00:00:00.0000Z"
-           afteryears="1" aftermonths="2" afterdays="3" afterhours="4" afterminuts="5"
-           before="1970-01-01T00:00:00.0000Z"
-           beforeyears="1" beforemonths="2" beforedays="3" beforehours="4" beforeminuts="5" /> 
+```xml
+ <between attribute="x" trunc="true" 
+          after="1970-01-01T00:00:00.0000Z"
+          afteryears="1" aftermonths="2" afterdays="3" afterhours="4" afterminuts="5"
+          before="1970-01-01T00:00:00.0000Z"
+          beforeyears="1" beforemonths="2" beforedays="3" beforehours="4" beforeminuts="5" /> 
 ```
 * JSON: 
-``` { "between": { "attribute: "x", 
-                 "trunc": "true", 
-                 "after": "1970-01-01T00:00:00.0000Z", 
-                 "afteryears": 1,
-                 "aftermonths": 2, 
-                 "afterdays": 3, 
-                 "afterhours": 4, 
-                 "afterminuts": 5,
-                 "before": "1970-01-01T00:00:00.0000Z", 
-                 "beforeyears": 1,
-                 "beforemonths": 2, 
-                 "beforedays": 3, 
-                 "beforehours": 4, 
-                 "beforeminuts": 5 
-    }          } 
+```json
+ { "between": { "attribute: "x", 
+                "trunc": "true", 
+                "after": "1970-01-01T00:00:00.0000Z", 
+                "afteryears": 1,
+                "aftermonths": 2, 
+                "afterdays": 3, 
+                "afterhours": 4, 
+                "afterminuts": 5,
+                "before": "1970-01-01T00:00:00.0000Z", 
+                "beforeyears": 1,
+                "beforemonths": 2, 
+                "beforedays": 3, 
+                "beforehours": 4, 
+                "beforeminuts": 5 
+  }          } 
 ```
 * Textual: 
-``` x >< ['1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M,
-          '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M] 
+```
+ x >< ['1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M,
+       '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M] 
 ```
 
 
@@ -727,32 +734,35 @@ The parameter "beforehours"define the hours to compare with (from 0 to 23) as th
 The parameter "beforeminuts" define the minutes to compare with (from 0 to 59) as the higher limit of the instant interval. If a "before" parameter is specified then this parameter define a time shift, positive or negative, from the given date.
 
 * XML: 
-``` <changed attribute="x" trunc="true" 
-           after="1970-01-01T00:00:00.0000Z"
-           afteryears="1" aftermonths="2" afterdays="3" afterhours="4" afterminuts="5"
-           before="1970-01-01T00:00:00.0000Z"
-           beforeyears="1" beforemonths="2" beforedays="3" beforehours="4" beforeminuts="5" /> 
+```xml
+ <changed attribute="x" trunc="true" 
+          after="1970-01-01T00:00:00.0000Z"
+          afteryears="1" aftermonths="2" afterdays="3" afterhours="4" afterminuts="5"
+          before="1970-01-01T00:00:00.0000Z"
+          beforeyears="1" beforemonths="2" beforedays="3" beforehours="4" beforeminuts="5" /> 
 ```
 * JSON: 
-``` { "changed": { "attribute: "x", 
-                 "trunc": "true", 
-                 "after": "1970-01-01T00:00:00.0000Z", 
-                 "afteryears": 1,
-                 "aftermonths": 2, 
-                 "afterdays": 3, 
-                 "afterhours": 4, 
-                 "afterminuts": 5,
-                 "before": "1970-01-01T00:00:00.0000Z", 
-                 "beforeyears": 1,
-                 "beforemonths": 2, 
-                 "beforedays": 3, 
-                 "beforehours": 4, 
-                 "beforeminuts": 5 
-    }          } 
+```json
+ { "changed": { "attribute: "x", 
+                "trunc": "true", 
+                "after": "1970-01-01T00:00:00.0000Z", 
+                "afteryears": 1,
+                "aftermonths": 2, 
+                "afterdays": 3, 
+                "afterhours": 4, 
+                "afterminuts": 5,
+                "before": "1970-01-01T00:00:00.0000Z", 
+                "beforeyears": 1,
+                "beforemonths": 2, 
+                "beforedays": 3, 
+                "beforehours": 4, 
+                "beforeminuts": 5 
+ }          } 
 ```
 * Textual: 
-``` x <> ['1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M,
-          '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M] 
+```
+ x <> ['1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M,
+       '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M] 
 ```
 
 **deleted**
