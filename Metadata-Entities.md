@@ -172,30 +172,30 @@ Each search criteria is represented by a Java Class and used in the java code, i
 Represent the negation of the contained condition.
 The value of this condition is the reciprocal of the value of the contained element.
 
-* XML: <not> ... </not>
-* JSON: { "not": ... }
-* Textual 1: not ...
-* Textual 2: ! ...
+* XML: ``` <not> ... </not> ```
+* JSON: ``` { "not": ... } ```
+* Textual 1: ``` not ... ```
+* Textual 2: ``` ! ... ```
 
 **or**
 
 Define a conjunctive set of conditions.
 The content of this element is a sequence of conditions, its value is true if at least one of these condition is true.
 
-* XML: <or> ... </or>
-* JSON: { "or": [...] }
-* Textual 1: ... or ...
-* Textual 2: ... | ...
+* XML: ``` <or> ... </or> ```
+* JSON: ``` { "or": [...] } ```
+* Textual 1: ``` ... or ... ```
+* Textual 2: ``` ... | ... ```
 
 **and**
 
 Define a disjunctive set of conditions.
 The content of this element is a sequence of conditions, its value is true if and only if all of these condition are true.
 
-* XML: <and> ... </and>
-* JSON: { "and": [... ] }
-* Textual 1: ... and ...
-* Textual 2: ... & ...
+* XML: ``` <and> ... </and> ```
+* JSON: ``` { "and": [... ] } ```
+* Textual 1: ``` ... and ... ```
+* Textual 2: ``` ... & ... ```
 
 ### Constants criteria
 
@@ -203,29 +203,435 @@ The content of this element is a sequence of conditions, its value is true if an
 
 Represents a boolean constant true value. Used in a selection operation, this value is identical to an empty selection constraint, all results will be selected.
 
-* XML: <true/>
-* JSON: { "constant": "true" }
-* Textual 1: true
+* XML: ``` <true/> ```
+* JSON: ``` { "constant": "true" } ```
+* Textual: ``` true ```
 
 **false**
 
 Represents a boolean constant false value.
 
-* XML: <false/>
-* JSON: { "constant": "false" }
-* Textual 1: false
+* XML: ``` <false/> ```
+* JSON: ``` { "constant": "false" } ```
+* Textual: ``` false ```
 
 **constant**
 
 Represents a boolean constant value. Its value is defined by its unique parameter which value may be "false" or "true".
 
-* XML: <constant>...</constant>
-* JSON: { "constant": "..." }
-* Textual 1: true / false
+* XML: ``` <constant>...</constant> ```
+* JSON: ``` { "constant": "..." } ```
+* Textual 1: ``` true ```
+* Textual 2: ``` false ```
 
 ### Attributes value testing
 
 
+**equals**
+
+Test if the given attribute value is equal to the given constant value.
+
+Note that if the constant is a numeric value the "intval" must be used in place of "value.
+
+The "attribute" parameter define the Entity attribute to be used to perform the test.
+This "attribute" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+There is two exclusive parameter to pass the constant value, "intval" define a numerical (integer) value to test against the attribute value.
+The parameter "value" define the constant value to test against the attribute value.
+
+* XML: ``` <equals attribute="x" intval="0">...</equals> ```
+* JSON: ``` { "equals": { "attribute": "x", "intval": 0, "value": "..." } } ```
+* Textual 1: ``` x == 0 ```
+* Textual 2: ``` x = "..." ```
+
+**isnull**
+
+Test if the current attribute value is null.
+
+The parameter "attribute" define the Entity attribute to be used to perform the test.
+This "attribute" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+* XML: ``` <isnull attribute="x" /> ```
+* JSON: ``` { "isnull": "x" } } ```
+* Textual: ``` x is null ```
+
+**lowerthan**
+
+Test if the numerical value of the given attribute is lower or equal to the given constant value.
+
+The parameter "attribute" define the Entity attribute to be used to perform the test.
+This "attribute" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+The parameter "value" define the constant value to test against the attribute value.
+
+* XML: ``` <lowerthan attribute="x" value="..." /> ```
+* JSON: ``` { "lowerthan": { "attribute: "x", "value": "..." } } ```
+* Textual: ``` x <= ... ```
+
+**greaterthan**
+
+Test if the numerical value of the given attribute is greater or equal to the given constant value.
+
+The parameter "attribute" define the Entity attribute to be used to perform the test.
+This "attribute" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+The parameter "value" define the constant value to test against the attribute value.
+
+* XML: ``` <greaterthan attribute="x" value="..." /> ```
+* JSON: ``` { "greaterthan": { "attribute: "x", "value": "..." } } ```
+* Textual: ``` x >= ... ```
+
+**lowerstrict**
+
+Test if the numerical value of the given attribute is lower than the given constant value.
+
+The parameter "attribute" define the Entity attribute to be used to perform the test.
+This "attribute" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+The parameter "value" define the constant value to test against the attribute value.
+
+* XML: ``` <lowerstrict attribute="x" value="..." /> ```
+* JSON: ``` { "lowerstrict": { "attribute: "x", "value": "..." } } ```
+* Textual: ``` x < ... ```
+
+**greaterstrict**
+
+Test if the numerical value of the given attribute is greater than the given constant value.
+
+The parameter "attribute" define the Entity attribute to be used to perform the test.
+This "attribute" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+The parameter "value" define the constant value to test against the attribute value.
+
+* XML: ``` <greaterstrict attribute="x" value="..." /> ```
+* JSON: ``` { "greaterstrict": { "attribute: "x", "value": "..." } } ```
+* Textual: ``` x > ... ```
+
+**starts**
+
+Test if the given attribute value, which must be a string compatible data, starts with the given prefix.
+
+The parameter "value" define the prefix string to check.
+
+The parameter "attribute" define the Entity attribute to be used to perform the test.
+>This "attribute" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+The parameter "case" define if the test must be case sensitive or not. The default value of this parameter is false.
+
+* XML: ``` <starts attribute="x" value="..." /> ```
+* JSON: ``` { "starts": { "attribute: "x", "value": "..." } } ```
+* Textual: ``` x %= 0 ```
+
+**ends**
+
+Test if the given attribute value, which must be a string compatible data, ends with the given suffix.
+
+The parameter "value" define the suffix string to check.
+
+The parameter "attribute" define the Entity attribute to be used to perform the test.
+This "attribute" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+The parameter "case" define if the test must be case sensitive or not. The default value of this parameter is false.
+
+* XML: ``` <ends attribute="x" value="..." /> ```
+* JSON: ``` { "ends": { "attribute: "x", "value": "..." } } ```
+* Textual: ``` x =% 0 ```
+
+**contains**
+
+Test if the given attribute value, which must be a string compatible data, contains with the given text string.
+
+The parameter "value" define the sub text to check.
+
+The parameter "attribute" define the Entity attribute to be used to perform the test.
+This "attribute" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+The parameter "case" define if the test must be case sensitive or not. The default value of this parameter is false.
+
+* XML: ``` <contains attribute="x" value="..." /> ```
+* JSON: ``` { "contains": { "attribute: "x", "value": "..." } } ```
+* Textual: ``` x %% 0 ```
+
+**before**
+
+Test if the given attribute value, which must be a Date or compatible data, is set to an instant which 
+take place before the instant defined by the combination of the temporal parameters.
+
+Note that all the date are expressed in GMT time zone.
+
+The parameter "attribute" define the Entity attribute to be used to perform the test.
+This "attribute" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+The parameter "value" define an absolute date constant. If the other parameter are used this date will be altered.
+
+If parameter "trunc" is true then only the Date part of the instant will be tested (the Time part will be ignored).
+
+The parameter "years" define the year to compare with. If a "value" is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "months" define the month in the year to compare with (from 1 to 12). If a "value" is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "days" define the day in the month to compare with (from 1 to 31). If a "value" is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "hours" define the hours to compare with (from 0 to 23). If a "value" is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "minuts" define the minutes to compare with (from 0 to 59). If a "value" is specified then this parameter define a time shift, positive or negative, from the given date.
+
+* XML: 
+``` <before attribute="x" value="1970-01-01T00:00:00.0000Z" trunc="true" 
+           years="1" months="2" days="3" hours="4" minuts="5" /> 
+```
+* JSON: 
+``` { "before": { "attribute: "x", 
+                  "value": "1970-01-01T00:00:00.0000Z", 
+                  "trunc": "true" , 
+                  "years": 1, 
+                  "months": 2, 
+                  "days": 3, 
+                  "hours": 4, 
+                  "minuts": 5 
+    }           } 
+```
+* Textual: ``` x << '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M ```
+
+**after**
+
+Test if the given attribute value, which must be a Date or compatible data, is set to an instant which 
+take place after the instant defined by the combination of the temporal parameters.
+
+Note that all the date are expressed in GMT time zone.
+
+The parameter "attribute"define the Entity attribute to be used to perform the test.
+This "parameter" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+The parameter "value" define an absolute date constant. If the other parameter are used this date will be altered.
+
+If the parameter "trunc" is true then only the Date part of the instant will be tested (the Time part will be ignored).
+
+The parameter "years" define the year to compare with. If a "value" is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "months" define the month in the year to compare with (from 1 to 12). If a "value" is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "days" define the day in the month to compare with (from 1 to 31). If a "value" is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "hours" define the hours to compare with (from 0 to 23). If a "value" is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "minuts" define the minutes to compare with (from 0 to 59). If a "value" is specified then this parameter define a time shift, positive or negative, from the given date.
+
+* XML: 
+``` <after attribute="x" value="1970-01-01T00:00:00.0000Z" trunc="true" 
+           years="1" months="2" days="3" hours="4" minuts="5" /> 
+```
+* JSON: 
+``` { "after": { "attribute: "x", 
+                 "value": "1970-01-01T00:00:00.0000Z", 
+                 "trunc": "true", 
+                 "years": 1, 
+                 "months": 2, 
+                 "days": 3, 
+                 "hours": 4, 
+                 "minuts": 5 
+    }          } 
+```
+* Textual: ``` x >> '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M ```
+
+**between**
+
+Test if the given attribute value, which must be a Date or compatible data, is set to an instant which 
+take place between the instants defined by the combination of the temporal parameters.
+
+Note that all the date are expressed in GMT time zone.
+
+The parameter "attribute" define the Entity attribute to be used to perform the test.
+This "attribute" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+The parameter "before" define an absolute date constant used as the higher limit of the instant interval. If the other parameter are used this date will be altered.
+
+The parameter "after" define an absolute date constant used as the lower limit of the instant interval. If the other parameter are used this date will be altered.
+
+If the parameter "trunc" is true then only the Date part of the instant will be tested (the Time part will be ignored).
+
+The parameter "afteryears" define the year to compare with as the lower limit of the instant interval. If a "after" parameter is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "aftermonths" define the month in the year to compare with (from 1 to 12) as the lower limit of the instant interval. If a "after" parameter is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "afterdays" define the day in the month to compare with (from 1 to 31) as the lower limit of the instant interval. If a "after" parameter is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "afterhours" define the hours to compare with (from 0 to 23) as the lower limit of the instant interval. If a "after" parameter is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "afterminuts" define the minutes to compare with (from 0 to 59) as the lower limit of the instant interval. If a "after" parameter is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "beforeyears" define the year to compare with as the higher limit of the instant interval. If a "before" parameter is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "beforemonths" define the month in the year to compare with (from 1 to 12) as the higher limit of the instant interval. If a "before" parameter is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "beforedays" define the day in the month to compare with (from 1 to 31) as the higher limit of the instant interval. If a "before" parameter is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "beforehours"define the hours to compare with (from 0 to 23) as the higher limit of the instant interval. If a "before" parameter is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "beforeminuts" define the minutes to compare with (from 0 to 59) as the higher limit of the instant interval. If a "before" parameter is specified then this parameter define a time shift, positive or negative, from the given date.
+
+* XML: 
+``` <between attribute="x" trunc="true" 
+           after="1970-01-01T00:00:00.0000Z"
+           afteryears="1" aftermonths="2" afterdays="3" afterhours="4" afterminuts="5"
+           before="1970-01-01T00:00:00.0000Z"
+           beforeyears="1" beforemonths="2" beforedays="3" beforehours="4" beforeminuts="5" /> 
+```
+* JSON: 
+``` { "between": { "attribute: "x", 
+                 "trunc": "true", 
+                 "after": "1970-01-01T00:00:00.0000Z", 
+                 "afteryears": 1,
+                 "aftermonths": 2, 
+                 "afterdays": 3, 
+                 "afterhours": 4, 
+                 "afterminuts": 5,
+                 "before": "1970-01-01T00:00:00.0000Z", 
+                 "beforeyears": 1,
+                 "beforemonths": 2, 
+                 "beforedays": 3, 
+                 "beforehours": 4, 
+                 "beforeminuts": 5 
+    }          } 
+```
+* Textual: 
+``` x >< ['1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M,
+          '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M] 
+```
+
+
+
+
+
+
+
+
+
+
+
+### Links testing
+
+**linkto**
+
+Test that the relative entity, or the entity referenced through the given attribute is linked to a unique given element (ID).
+This criteria can provide multiples identical, duplicated, results.
+
+**Note that the negation of this criteria** is not the common meaning of "Not linked to" 
+it does not return all the data not linked to the given element ID, but the data linked to other elements, 
+this include any data which may be linked with the designated element but which is also linked to another 
+one, and exclude any data with no link at all.
+
+The parameter "linkCode" can be a line of references, a list of codes separated by periods. The first code 
+in the line must be an attribute of the original entity and all subsequent codes must follow 
+the references of the previous code.
+
+In all cases the last code in the line must be the code of an association (link).
+
+If the "attribute" is used then the link is relative to the attribute value. 
+The attribute must be a reference and the "linkcode" is then relative to the 
+attribute type.
+
+The parameter "attribute" define the Entity attribute to be used to perform the test. This parameter is optional, if 
+omitted the test is performed against the relative entity.
+This "attribute" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+The parameter "id" define the internal ID of the linked element.
+
+* XML: ``` <linkto code="y" attribute="x" id="0" /> ```
+* JSON: ``` { "linkto": { "code": "y", "attribute": "x", "id": 0 } } ```
+* Textual: ``` x -> y = 0 ```
+
+**unlinkto**
+
+Tests for the absence of a link with the designated element. This condition is validated if there is no link with the targeted element, this is verified if the referenced one is not linked to any data or if it is linked to any other elements.
+
+The parameter "linkCode" can be a line of references, a list of codes separated by periods. The first code 
+in the line must be an attribute of the original entity and all subsequent codes must follow 
+the references of the previous code.
+In all cases the last code in the line must be the code of an association (link).
+If the "attribute" is used then the link is relative to the attribute value. 
+
+The parameter "attribute" define the Entity attribute to be used to perform the test. This parameter is optional, if 
+omitted the test is performed against the relative entity. it may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+The parameter "id" define the internal ID of the non linked element.
+
+The attribute must be a reference and the "linkcode<" is then relative to the attribute type.
+
+* XML: ``` <unlinkto code="c" attribute="x" id="0" /> ```
+* JSON: ``` { "unlinkto": { "code": "c", "attribute": "x", "id": 0 } } ```
+* Textual: ``` x !> c = 0 ```
+
+**linkequals**
+
+Perform an equality test through a linked entity. This allow to select element which are linked to 
+any other element which validate the equality.
+
+The parameter "reference" define the Entity to be used to perform the test.
+This "name" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the entity tested here is the actual value of the
+last attribute in the reference line.
+
+The parameter "linkCode" define the link code of an association (link).
+If the "reference" parameter is used then the link is relative to this attribute value. 
+The attribute must be a reference and the "linkcode" is then relative to the 
+attribute type.
+
+The parameter "attribute" define the attribute to be used to perform the equality test. This attribute must correspond to one of 
+the targeted entity of the used link.
+This "attribute" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+The parameter "value" define the constant value used to perform the equality test.
+
+* XML: ``` <linkequals reference="r" linkCode="c" attribute="x" value="0" /> ```
+* JSON: ``` { "linkequals": { "reference": "r", "linkCode": "c", "attribute": "x", "value": "..." } } ```
+* Textual: ``` r -> c x = "..." ```
 
 ### Specific criteria
 
@@ -235,9 +641,9 @@ Test the internal ID against the given value.
 
 The parameter "id" (integer) is required and defines a constant numerical, positive, value, representing the internal ID to test.
 
-* XML: <idequal id="0"/>
-* JSON: { "idequal": { "id": 0 } }
-* Textual: id = 0
+* XML: ``` <idequal id="0"/> ```
+* JSON: ``` { "idequal": { "id": 0 } } ```
+* Textual: ``` id = 0 ```
 
 **hasright**
 
@@ -255,9 +661,9 @@ The parameter "right" (integer) defines the access Right number (ID) to test.
 
 The parameter "param" (integer) can be used with a access right using a parameter value, the test will be a success if and only if the user possess the corresponding right with this parameter value.
 
-* XML: <hasright attribute="x" right="0" param="0"/>
-* JSON: { "hasright": { "attribute": "x", "right": 0, "param": 0 } }
-* Textual: 
+* XML: ``` <hasright attribute="x" right="0" param="0"/> ```
+* JSON: ``` { "hasright": { "attribute": "x", "right": 0, "param": 0 } } ```
+* Textual: ``` x -> 0:0 ```
 
 **currentuser**
 
@@ -277,9 +683,103 @@ first name is an attribute from the relative entity, and all following ones are 
 entities in relation with each other. In the end the value tested here is the actual value of the
 last attribute in the reference line.
 
-* XML: <currentuser userAttribute="x" attribute="y"/>
-* JSON: { "currentuser": { "userAttribute": "x", "attribute": "y" } }
+* XML: ``` <currentuser userAttribute="x" attribute="y"/> ```
+* JSON: ``` { "currentuser": { "userAttribute": "x", "attribute": "y" } } ```
+* Textual: ``` current user.x = y ```
+
+**changed**
+
+Test if the referenced element has been changed during the given interval of time. The "before" and "after" parameters are optionals, if ommited the current time will be used.
+
+
+Note that all the date are expressed in GMT time zone.
+
+The parameter "attribute" define the Entity attribute to be used to perform the test.
+This "attribute" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+The parameter "before" define an absolute date constant used as the higher limit of the instant interval. If the other parameter are used this date will be altered.
+
+The parameter "after" define an absolute date constant used as the lower limit of the instant interval. If the other parameter are used this date will be altered.
+
+If the parameter "trunc" is true then only the Date part of the instant will be tested (the Time part will be ignored).
+
+The parameter "afteryears" define the year to compare with as the lower limit of the instant interval. If a "after" parameter is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "aftermonths" define the month in the year to compare with (from 1 to 12) as the lower limit of the instant interval. If a "after" parameter is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "afterdays" define the day in the month to compare with (from 1 to 31) as the lower limit of the instant interval. If a "after" parameter is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "afterhours" define the hours to compare with (from 0 to 23) as the lower limit of the instant interval. If a "after" parameter is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "afterminuts" define the minutes to compare with (from 0 to 59) as the lower limit of the instant interval. If a "after" parameter is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "beforeyears" define the year to compare with as the higher limit of the instant interval. If a "before" parameter is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "beforemonths" define the month in the year to compare with (from 1 to 12) as the higher limit of the instant interval. If a "before" parameter is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "beforedays" define the day in the month to compare with (from 1 to 31) as the higher limit of the instant interval. If a "before" parameter is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "beforehours"define the hours to compare with (from 0 to 23) as the higher limit of the instant interval. If a "before" parameter is specified then this parameter define a time shift, positive or negative, from the given date.
+
+The parameter "beforeminuts" define the minutes to compare with (from 0 to 59) as the higher limit of the instant interval. If a "before" parameter is specified then this parameter define a time shift, positive or negative, from the given date.
+
+* XML: 
+``` <changed attribute="x" trunc="true" 
+           after="1970-01-01T00:00:00.0000Z"
+           afteryears="1" aftermonths="2" afterdays="3" afterhours="4" afterminuts="5"
+           before="1970-01-01T00:00:00.0000Z"
+           beforeyears="1" beforemonths="2" beforedays="3" beforehours="4" beforeminuts="5" /> 
+```
+* JSON: 
+``` { "changed": { "attribute: "x", 
+                 "trunc": "true", 
+                 "after": "1970-01-01T00:00:00.0000Z", 
+                 "afteryears": 1,
+                 "aftermonths": 2, 
+                 "afterdays": 3, 
+                 "afterhours": 4, 
+                 "afterminuts": 5,
+                 "before": "1970-01-01T00:00:00.0000Z", 
+                 "beforeyears": 1,
+                 "beforemonths": 2, 
+                 "beforedays": 3, 
+                 "beforehours": 4, 
+                 "beforeminuts": 5 
+    }          } 
+```
 * Textual: 
+``` x <> ['1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M,
+          '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M] 
+```
+
+**deleted**
+
+Test if the referenced element is deleted (using soft deletion).
+
+The parameter "attribute" define the Entity attribute to be used to perform the test.
+This "name" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the element tested here is the actual deletion 
+state of the last attribute in the reference line.
+
+* XML: ``` <deleted attribute="x" /> ```
+* JSON: ``` { "deleted": { "attribute": "x" } } ```
+* Textual : ``` !! x ```
+
+**isin**
+
+This condition is used to perform a sub-selection on an already known list of element by listing their internal ID.
+
+The parameter "ids" is the list of Internal IDs of objects to return, each ones separated by comma.
+
+For instance ids = "1,2,3" will only select the object with ID 1, 2 or 3.
+
+* XML: ``` <isin ids="1,2,3" /> ```
+* JSON: ``` { "isin": { "ids: "1,2,3" } } ```
+* Textual : ``` [1, 2, 3] ```
 
 **subst**
 
@@ -299,9 +799,9 @@ Some reserved code may be used to substitute this condition with the correspondi
 * **_entity_._link_.create**: refer to the create/delete right of the given entity's association link.
 * **_entity_._link_.list**: refer to the delete right of the given entity's association link.
 
-* XML: <currentuser userAttribute="x" attribute="y"/>
-* JSON: { "currentuser": { "userAttribute": "x", "attribute": "y" } }
-* Textual: 
+* XML: ``` <subst code="x" "/> ```
+* JSON: ``` { "subst": { "code": "x" } } ```
+* Textual: ``` #code# ``` 
 
 **pregen**
 
@@ -311,9 +811,9 @@ combination of other criteria.
 
 **Please note, this type of condition is not portable and should only be used locally, for very specific uses.**
 
-* XML: <currentuser userAttribute="x" attribute="y"/>
-* JSON: { "currentuser": { "userAttribute": "x", "attribute": "y" } }
-* Textual: 
+* XML: ``` <pregen>...</pregen> ```
+* JSON: ``` { "pregen": "..." } ```
+* Textual: ``` {...} ``` 
 
 ## Entity manipulation API
 
