@@ -247,6 +247,82 @@ The parameter "value" define the constant value to test against the attribute va
 * Textual 1: ``` x == 0 ```
 * Textual 2: ``` x = "..." ```
 
+**equalsic**
+
+Tests the equality of a character string to the value of the designated attribute without taking into account case (difference between upper and lower case letters).
+
+The parameter "attribute" define the Entity attribute to be used to perform the test.
+This "attribute" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+The parameter "value" define the constant value to test against the attribute value.
+
+* XML: ``` <equalsic attribute="x" value="0" /> ```
+* JSON: ``` { "equalsic": { "attribute": "x", "value": "..." } } ```
+* Textual: ``` x === "..." ```
+
+**equalsattributes**
+
+Test if the values of the two attributes are equals.
+
+The parameter "attribute" define the first Entity attribute to be used to perform the test.
+This "attribute" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+The parameter "secondAttribute" define the second Entity attribute to be used to perform the test.
+This "secondAttribute" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+* XML: ``` <equalsattributes attribute="x" secondAttribute="y" /> ```
+* JSON: ``` { "equalsattributes": { "attribute": "x", "secondAttribute": "y" } } ```
+* Textual: ``` x = y ```
+
+**lowerAttributes**
+
+Test the values of the two attributes, and validate that the value of the first attributes is strictly lower to the value of the second one.
+
+The parameter "attribute" define the first Entity attribute to be used to perform the test.
+This "attribute" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+The parameter "secondAttribute" define the second Entity attribute to be used to perform the test.
+This "secondAttribute" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+* XML: ``` <lowerAttributes attribute="x" secondAttribute="y" /> ```
+* JSON: ``` { "lowerAttributes": { "attribute": "x", "secondAttribute": "y" } } ```
+* Textual: ``` x < y ```
+
+**lowerEqualsAttributes**
+
+Test the values of the two attributes, and validate that the value of the first attributes is lower or equals to the value of the second one.
+
+The parameter "attribute" define the first Entity attribute to be used to perform the test.
+This "attribute" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+The parameter "secondAttribute" define the second Entity attribute to be used to perform the test.
+This "secondAttribute" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+* XML: ``` <lowerEqualsAttributes attribute="x" secondAttribute="y" /> ```
+* JSON: ``` { "lowerEqualsAttributes": { "attribute": "x", "secondAttribute": "y" } } ```
+* Textual: ``` x <= y ```
+
 **isnull**
 
 Test if the current attribute value is null.
@@ -258,8 +334,22 @@ entities in relation with each other. In the end the value tested here is the ac
 last attribute in the reference line.
 
 * XML: ``` <isnull attribute="x" /> ```
-* JSON: ``` { "isnull": "x" } } ```
+* JSON: ``` { "isnull": { "attribute": "x" } } ```
 * Textual: ``` x is null ```
+
+**istrue**
+
+Test if the current value of the given attribute is an boolean true value.
+
+The parameter "attribute" define the Entity attribute to be used to perform the test.
+This "attribute" may be a reference line, a list of attributes names separated with dot, where the
+first name is an attribute from the relative entity, and all following ones are issued from the
+entities in relation with each other. In the end the value tested here is the actual value of the
+last attribute in the reference line.
+
+* XML: ``` <istrue attribute="x" /> ```
+* JSON: ``` { "istrue": { "attribute": "x" } } ```
+* Textual: ``` x is true ```
 
 **lowerthan**
 
