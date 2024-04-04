@@ -8,10 +8,11 @@ Starting from the AFS version 2022.04, the database management is done using a "
 
 The database definition files must me stored into a **database** sub-folder of the **META-INF** folder of any bundle witch is part of the product. You can create an unique SQL file for the whole database management or multiple file, for instance near the corresponding entities.xml files related to, this is up to you, but you should not mix up the files, i.e. if you create a Table in some bundle manage the evolution of this table in the same bundle.
 
-The file name must be build like the following pattern: **V*xxx*\[\_*yyy*\]\[\_*dbtype*\].sql**
+The file name must be build like the following pattern: **PPP*xxx*\[\_*yyy*\]\[\_*dbtype*\].sql**
 
 Where:
 
+- PPP is the product code, this value can be a generic code, like "PRODUCT" or "V". the code "AFS" is reserved for the tables relative to the AFS framework.
 - *xxx* is the database version number. the versionnumber, starting for zero, allow to manage the evolution of the database, and generate the upgrade scripts. The zero version correspond to the initial creation of your product database form the original release of it... or the fist release that use this new process.
 - *yyy* is a order number, this optional number allow to order the file execution into the same version level. For instance, if you have decided to use multiple definition files, some file may required to be executed after some other, this number allow to ensure that it will be done as you defined it.
 - *dbtype* is a keyword, equal to **h2** or **pg** and indicate that this file will be used only in the creation of the specified database type, i.e. H2 database or PostgreSQL. Please note all file witch did not specify a database type will be executed in both generation, os if one of your view does not have the same representation in H2 and PG you will have to put its declaration into one \_h2.sql file **and** in one \_pg.sql not in one unspecified file !
