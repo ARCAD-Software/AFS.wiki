@@ -125,6 +125,17 @@ The **messages.properties** file must contain (for the given consoles.xml sample
 - **property.key** which is the human readable label associated with the "property.key" configuration property.
 - and optionally, **property.key.help** which an help message, a tip, associated woth the corresponding configuration property.
 
+### Public Configuration properties
+
+You may expose some configuration properties through a web-service to allow to the authenticated user to access to these values. This service is implemented by the bundle **com.arcadsoftware.server.console**.
+
+To do so you have to put a property **public.system.parameters** in your configuration PID. The value of this property is the list of public properties name separated by spaces.
+
+These properties will be readable (with method GET) through the web-service /config/{pid} or /config/{pid}/{property name}
+
+The web-service /config/ will list all installed PID serving some public properties.
+
+
 ## AFS Server configuration properties
 
 This article list some useful configuration properties that way be set for an AFS server.
