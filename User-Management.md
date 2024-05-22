@@ -1,3 +1,11 @@
+#  User Metadata-Entities
+
+AFS bundle [com.arcadsoftware.server.metadata.user](https://github.com/ARCAD-Software/AFS/tree/main/bundles/server/metadata.server.user) declare the following entities and their relations:
+
+* 
+* 
+
+
 # User Actions Log
 
 ## Introduction
