@@ -38,4 +38,33 @@ These services are accessible to any authenticated user with the "Administrative
 * `/remote/console/{sid}` return the content of a section of the administrative console, according to its Section IDentifier.
 * `/remote/console/{sid}/{aid}` perform the execution of an action defined by the given section. Each section define at least one default action named "save". Each action execution is performed through a POST method with an WWW-URL Encoded Form, including the whole content of the section.
 
+There is two kind sections, the declarative ones and the Java implemented ones, which are declared as OSGi services. From a client perspective both section are identical. A section is identifier by a unique name, called here as the Section IDentifier, or SID. The content of a section, served as an XML of a JSON document, may content the following elements:
 
+* **text**: Represent a simple text message to be printed on screen for the user information.
+* **property**: Represent a value presentation which may be edited by the user, and must be returned in the result for the execution of any action.
+* **set**: Represent the beginning of a new group of coherent properties.
+* **action**: Represent an action which may be executed from this section. 
+
+Each of these element possess a particular set of properties, including a "label" to present to the end user and for the "property" object the value to be edited. This presentation is really similar to simple HTML Form presentations.
+
+The web-services may also serve an XSD document describing this content.
+
+## Declarative section
+
+Two different kind of declarative section may be included in any bundle the declaration is done in an XML file called **consoles.xml**, in the META-INF folder. this files may contain a set of "configuration" or "section" object. The first one is a section attached to a OSGi Configuration admin dictionary. It may arrange the presentation of the properties contained in the configuration. The second "section" type is associated to a groovy screen which will be executed when the corresponding action is selected. It allow a more elaborated management without the need to create an OSGi service section.
+
+
+## OSGi service's Section
+
+The OSGi service to be implemented to represent a section is based on the interface: `com.arcadsoftware.rest.console.IRestConsoleSection`
+
+This service may also implement the interface `com.arcadsoftware.rest.console.IActivableConsoleNode` if this section may be programatically disabled.
+
+This service will generate the section Form, according to the client language, and will be called each time an action is executed.
+
+
+## Section extension
+
+Any section, declared in an consoles.xml file or with a java OSGi service, may be extended by new action, by implementing an OSGi service with the interface: `com.arcadsoftware.rest.console.IConsoleActionService` (use the abstract class AbstractConsoleActionService from the same package, this class offer a set of utility method to generate the action response). This service must be associated to a service property "com.arcadsoftware.console.sections" (use the constant IConsoleActionService.PROP_SECTIONIDS). The value of this property must be a list of section identifier (SID) separated by space characters.
+
+An action registered this way will be automatically added to the corresponding sections.
