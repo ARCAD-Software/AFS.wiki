@@ -1,4 +1,4 @@
-The **administrative console**, is a service offered by the AFS bundle `com.arcadsoftware.server.restful.console`. It publish three set of web-services related to the [OSGi Configuration Admin service](https://docs.osgi.org/specification/osgi.cmpn/7.0.0/service.cm.html) (but not only):
+The **administrative console**, is a service offered by the AFS bundle [com.arcadsoftware.server.restful.console](../../tree/main/bundles/server/server.restful.console). It publish three set of web-services related to the [OSGi Configuration Admin service](https://docs.osgi.org/specification/osgi.cmpn/7.0.0/service.cm.html) (but not only):
 
 * /config/ allowing to access to "public" properties from the server configuration.
 * /admin/config/ offer a direct interface to the complete configuration (for authorized user).
@@ -43,7 +43,8 @@ There is two kind sections, the declarative ones and the Java implemented ones, 
 * **text**: Represent a simple text message to be printed on screen for the user information.
 * **property**: Represent a value presentation which may be edited by the user, and must be returned in the result for the execution of any action.
 * **set**: Represent the beginning of a new group of coherent properties.
-* **action**: Represent an action which may be executed from this section. 
+* **message**: Represent an informational message, which should be associated to a message box.
+* **action**: Represent an action which may be executed from this section.
 
 Each of these element possess a particular set of properties, including a "label" to present to the end user and for the "property" object the value to be edited. This presentation is really similar to simple HTML Form presentations.
 
@@ -56,15 +57,174 @@ Two different kind of declarative section may be included in any bundle the decl
 
 ## OSGi service's Section
 
-The OSGi service to be implemented to represent a section is based on the interface: `com.arcadsoftware.rest.console.IRestConsoleSection`
+The OSGi service to be implemented to represent a section is based on the interface: [com.arcadsoftware.rest.console.IRestConsoleSection](../../blob/main/bundles/common/rest/src/com/arcadsoftware/rest/console/IRestConsoleSection.java)
 
-This service may also implement the interface `com.arcadsoftware.rest.console.IActivableConsoleNode` if this section may be programatically disabled.
+This service may also implement the interface [com.arcadsoftware.rest.console.IActivableConsoleNode](../../blob/main/bundles/common/rest/src/com/arcadsoftware/rest/console/IActivableConsoleNode.java) if this section may be disabled by the bundle at any time.
 
 This service will generate the section Form, according to the client language, and will be called each time an action is executed.
 
+Here is an example of a simple "hello world!" console section:
+
+
+```java
+
+/**
+ * This class implement a "hello world" console section.
+ * 
+ * @author ARCAD Software
+ */
+public class SampleConsoleSection implements IRestConsoleSection {
+
+	private final MultiLanguageMessages messages;
+	
+	public SystemInfoConsoleSection() {
+		// This MultiLanguageMessages is optional but it will be used to
+		// translate the GUI message in the required client Language.
+		messages = new MultiLanguageMessages(
+				SampleConsoleSection.class.getPackage() + ".messages", 
+				SampleConsoleSection.class.getClassLoader());
+	}
+
+	@Override
+	public String getId() {
+		// This is unique Section IDentifier.
+		return "sample";
+		// The SID will be used a URL fragment, it must be a
+		// single, simple, word.
+	}
+
+	@Override
+	public String getLabel(Language language) {
+		// The label is the user visible name of the section.
+		return messages.get("samplesection.label", language);
+	}
+
+	@Override
+	public String getCategory(Language language) {
+		// Define the section category.
+		return messages.get("samplesection.category", language);
+		// Note that categories names are translatable identifier.
+	}
+
+	@Override
+	public String getHelp(Language language) {
+		// this "help" message is a short description on the section.
+		return messages.get("samplesection.help",language);
+	}
+
+	@Override
+	public String getKeywords() {
+		// Keywords are options topic name which may be used to filter
+		//the console sections.
+		return null;
+	}
+
+	@Override
+	public int getOrder() {
+		// This value is used to sort the sections
+		return 66666;
+	}
+
+	@Override
+	public int getIcon() {
+		// This depend on the interface but each number is associated to a 
+		// unique icon.
+		return 0;
+	}
+
+	@Override
+	public List<ConsoleField> getForm(Language language) {
+		// Build the content of the section...
+		final ArrayList<ConsoleField> form = new ArrayList<ConsoleField>();
+		// This section just print 
+		form.add(new ConsoleText(messages.get("samplesection.helloworld_text", language)));
+		return form;
+	}
+
+	@Override
+	public List<ConsoleField> performAction(String actionId, Language language, Form params) {
+		// Even if this section does not declare any action in its form it may asume
+		// that a "save" action is sent from the client. 
+		return null;
+		// Any way "null" response assume that the action is correctly performed without any
+		// more information.
+	}
+}
+
+```
+
+
+This section must be registered as an OSGi service, for instance like this:
+
+```java
+public class Activator extends AbstractActivator {
+
+	@Override
+	public void start(BundleContext bundleContext) throws Exception {
+		super.start(bundleContext);
+		registerService(IRestConsoleSection.class, new SampleConsoleSection());
+	}
+}
+```
 
 ## Section extension
 
-Any section, declared in an consoles.xml file or with a java OSGi service, may be extended by new action, by implementing an OSGi service with the interface: `com.arcadsoftware.rest.console.IConsoleActionService` (use the abstract class AbstractConsoleActionService from the same package, this class offer a set of utility method to generate the action response). This service must be associated to a service property "com.arcadsoftware.console.sections" (use the constant IConsoleActionService.PROP_SECTIONIDS). The value of this property must be a list of section identifier (SID) separated by space characters.
+Any section, declared in an consoles.xml file or with a java OSGi service, may be extended by new action, by implementing an OSGi service with the interface: [com.arcadsoftware.rest.console.IConsoleActionService](../../blob/main/bundles/common/rest/src/com/arcadsoftware/rest/console/IConsoleActionService.java) (use the abstract class [AbstractConsoleActionService](../../blob/main/bundles/common/rest/src/com/arcadsoftware/rest/console/AbstractConsoleActionService.java) from the same package, this class offer a set of utility method to generate the action response). This service must be associated to a service property "com.arcadsoftware.console.sections" (use the constant IConsoleActionService.PROP_SECTIONIDS). The value of this property must be a list of section identifier (SID) separated by space characters.
 
 An action registered this way will be automatically added to the corresponding sections.
+
+```java
+
+/**
+ * This sample class declare a console action, which return a simple 
+ * "Hello World!" message.
+ * 
+ * @author ARCAD Software
+ */
+public class SampleConsoleAction extends AbstractConsoleActionService {
+
+	public SampleConsoleAction() {
+		// This will create a MultiLanguageMessages allowing to
+		// manage the response message according to the client Language.
+		super(SampleConsoleAction.class.getPackage().getName() + ".message", 
+				SampleConsoleAction.class.getClassLoader());
+		// the properties file messages.properties is assumed to 
+		// contain two properties "hello" and "hello.help" (using the code
+		// as identifier) which will be used to translate, respectively,
+		// the action label and description.  
+	}
+	
+	@Override
+	public String getCode() {
+		// This Action code must be unique in the forms where this action 
+		// will be added.
+		return "hello";
+		// The Action code will be used a URL fragment, it must be a
+		// single, simple, word.
+	}
+
+	@SuppressWarnings("rawtypes")
+	@Override
+	public List<ConsoleField> run(String section, Language language, 
+			Dictionary currentConf, Dictionary properties) {
+		// Perform the execution of the action...
+		return infoForm("hello_title", "hello_message", "", language);
+		// The inforForm method will use the messages.propreties file to get
+		// the correct translation of the response message and title.
+	}
+
+}
+```
+This action must be registered as an OSGi service, for instance to extend the previous "sample" section:
+
+```java
+public class Activator extends AbstractActivator {
+
+	@Override
+	public void start(BundleContext bundleContext) throws Exception {
+		super.start(bundleContext);
+		registerService(IConsoleActionService.class, new SampleConsoleAction(),
+				IConsoleActionService.PROP_SECTIONIDS, "sample");
+	}
+}
+```
