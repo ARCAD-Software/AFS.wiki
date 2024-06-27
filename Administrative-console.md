@@ -1,4 +1,4 @@
-The **administrative console**, is a service offered by the AFS bundle [com.arcadsoftware.server.restful.console](../../tree/main/bundles/server/server.restful.console). It publish three set of web-services related to the [OSGi Configuration Admin service](https://docs.osgi.org/specification/osgi.cmpn/7.0.0/service.cm.html) (but not only):
+The **administrative console**, is a service offered by the AFS bundle [com.arcadsoftware.server.restful.console](../tree/main/bundles/server/server.restful.console). It publish three set of web-services related to the [OSGi Configuration Admin service](https://docs.osgi.org/specification/osgi.cmpn/7.0.0/service.cm.html) (but not only):
 
 * /config/ allowing to access to "public" properties from the server configuration.
 * /admin/config/ offer a direct interface to the complete configuration (for authorized user).
@@ -54,12 +54,64 @@ The web-services may also serve an XSD document describing this content.
 
 Two different kind of declarative section may be included in any bundle the declaration is done in an XML file called **consoles.xml**, in the META-INF folder. this files may contain a set of "configuration" or "section" object. The first one is a section attached to a OSGi Configuration admin dictionary. It may arrange the presentation of the properties contained in the configuration. The second "section" type is associated to a groovy screen which will be executed when the corresponding action is selected. It allow a more elaborated management without the need to create an OSGi service section.
 
+The most common declarative section are the configuration ones. In that case the XML "configuration" object must define some attributes but all of them are optional:
+
+* **id**: define the Section unique Identifier, by default it is equal to the pid attribute value.
+* **pid**: define the Persistent Identifier of the OGSi configuration dictionary, by default it is bid attribute value.
+* **bid**: define the bundle symbolic name which correspond to this configuration, if this bunlde is not present the section will be disabled, by default it is equal to the current bundle Symbolic Name.
+* **order**: is an positive integer which define a relative order used to sort the sections.
+* **messages**: define the path to a properties file containing translation of all the section GUI message. There is a lot of default rule which rely on the properties found in this resource. By default the messages properties file is assumed to be found in the same folder of the "consoles.xml" file and named "messages.properties".
+* **label**, **title**, **category** and **help**: define the value of the textual representation of the corresponding element, or they may define the key used in the "messages" properties file to translate them, by default the messages properties: console.label, console.title, console.category and console.help will by loaded from the messages properties file.
+* **keywords**: define a set of topic names which may be used to filter the sections.
+
+The XML "configuration" object will mainly contain a set of "property" declaration, each one of these object will correspond to configuration properties which will be exposed in the console section, the attributes of this object are:
+
+* **id**: the corresponding configuration property name. This parameter is the only required one.
+* **default**: define the default value of this property. This value is not required, it defaults to an empty string.
+* **type**: define the type of the property value, By default the type of the default value is used (e.g. if a default value is define to "1" the type is assumed to be a number), if there is no other way to guess it the default type is "string". Supported types values are: string, number, enum, boolean, password, float, date, time, positive (i.e. positive number), path, url, text (i.e. multi-line string).
+* **password**: is a boolean value, if true, the value is assumed to be from type "password" and will encrypted before to be stored into the configuration. Its default value is false.
+* **readonly**: is a boolean value, if true the value will be presented in the section but no modification will be accepted. Its default value is false.
+* **hidden**: is a boolean value too, if true this property will be sent to the client but should not be presented to the end user, its value must be sent back to the action executed from this section. Its default value is false.
+* **label**: define the key un the messages properties file, or by default the actual user readable name of this property, by default the **id** of this property is used as a key in the messages.properties file.
+* **help**: define a short description of this property, again its value may be the actual description or a key in the message properties file, and by default a by **id**.help key will be seek in the messages properties file.
+
+The "property" XML object may also content a set of `<string>...</string>` objects, in that case its type is assumed to be "enum".
+
+Here is an sample of a declaration of a configuration liked section:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<sections xmlns="http://xml.arcadsoftware.com/1.0.0/console.xsd"
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://xml.arcadsoftware.com/1.0.0/console.xsd http://xml.arcadsoftware.com/1.0.0/console.xsd">
+		
+	<configuration order="744">
+		<property id="hostname" />
+		<property id="port" default="0" />
+		<property id="forward" default="false" />
+		<property id="keystore" />
+		<property id="keystorePassword" password="true" />
+	</configuration>
+		
+</sections>
+```
+
+This section SID, the PID of the corresponding configuration dictionnary are equal to the Symbolic name of the bundle containing this xml file. We can assume that this is its configuration. A message.properties file should be present in the same folder with, for instance, the following content (for an English translation):
+
+console.label = Remote Sample Server Configuration
+console.category = Samples
+console.help = This section is just a fake configuration sample for testing purposes.
+hostname = Host name
+hostname.help = The remote server name.
+port = Port Number
+...
+
 
 ## OSGi service's Section
 
-The OSGi service to be implemented to represent a section is based on the interface: [com.arcadsoftware.rest.console.IRestConsoleSection](../../blob/main/bundles/common/rest/src/com/arcadsoftware/rest/console/IRestConsoleSection.java)
+The OSGi service to be implemented to represent a section is based on the interface: [com.arcadsoftware.rest.console.IRestConsoleSection](../blob/main/bundles/common/rest/src/com/arcadsoftware/rest/console/IRestConsoleSection.java)
 
-This service may also implement the interface [com.arcadsoftware.rest.console.IActivableConsoleNode](../../blob/main/bundles/common/rest/src/com/arcadsoftware/rest/console/IActivableConsoleNode.java) if this section may be disabled by the bundle at any time.
+This service may also implement the interface [com.arcadsoftware.rest.console.IActivableConsoleNode](../blob/main/bundles/common/rest/src/com/arcadsoftware/rest/console/IActivableConsoleNode.java) if this section may be disabled by the bundle at any time.
 
 This service will generate the section Form, according to the client language, and will be called each time an action is executed.
 
@@ -169,7 +221,7 @@ public class Activator extends AbstractActivator {
 
 ## Section extension
 
-Any section, declared in an consoles.xml file or with a java OSGi service, may be extended by new action, by implementing an OSGi service with the interface: [com.arcadsoftware.rest.console.IConsoleActionService](../../blob/main/bundles/common/rest/src/com/arcadsoftware/rest/console/IConsoleActionService.java) (use the abstract class [AbstractConsoleActionService](../../blob/main/bundles/common/rest/src/com/arcadsoftware/rest/console/AbstractConsoleActionService.java) from the same package, this class offer a set of utility method to generate the action response). This service must be associated to a service property "com.arcadsoftware.console.sections" (use the constant IConsoleActionService.PROP_SECTIONIDS). The value of this property must be a list of section identifier (SID) separated by space characters.
+Any section, declared in an consoles.xml file or with a java OSGi service, may be extended by new action, by implementing an OSGi service with the interface: [com.arcadsoftware.rest.console.IConsoleActionService](../blob/main/bundles/common/rest/src/com/arcadsoftware/rest/console/IConsoleActionService.java) (use the abstract class [AbstractConsoleActionService](../blob/main/bundles/common/rest/src/com/arcadsoftware/rest/console/AbstractConsoleActionService.java) from the same package, this class offer a set of utility method to generate the action response). This service must be associated to a service property "com.arcadsoftware.console.sections" (use the constant IConsoleActionService.PROP_SECTIONIDS). The value of this property must be a list of section identifier (SID) separated by space characters.
 
 An action registered this way will be automatically added to the corresponding sections.
 
