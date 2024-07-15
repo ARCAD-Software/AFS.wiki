@@ -86,6 +86,8 @@ To be able to map AFS Metadata entities to the correct SQL type it is recommende
 | Boolean      | **integer**      | **0** (false) and **1** (true) |
 | Date         | **timestamp**    | **current_timestamp**          |
 
+Avoid other SQL data type because they may not be supported by DBMS, like the "boolean" type which is not supported by all version of IBM DB2i.
+
 **Table declarations**
 
 All tables must declare a auto incremented primary key, with an integer type and using the name _ID. to do so use the following column declaration:
