@@ -250,3 +250,11 @@ This limit represent the size limit of the query part of the URL, there may be a
 
 Note that to can override this limitation by setting the corresponding property of the **WebServiceAccess** object (with the method **setQueryLimit**).
 
+## HEAD Method support
+
+All resource extending the AFS [OSGiResource](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/rest/src/com/arcadsoftware/rest/OSGiResource.java) may provide a support of the HEAD method by setting the lastModification date property. This date will be used if the resquest headers [If-Modified-Since](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Modified-Since) or [If-Unmodified-Since](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Unmodified-Since) are used in the request.
+
+Dy default a HEAD method call on a non existing resource (i.e. `setExisting(false)` ) will return a **404** error code or a **200** code if the resource exists. If the lastModification date is set then the returned code will depends on the conditional header used:
+
+* If the **If-Modified-Since** condition is validated then a **200** code is returned, and if the resource has not been modified a **304** code is returned.
+* If the **If-Unmodified-Since** condition is validated the a **200** code is returner, if not, the resource has been modified, then a **412** Error code is returned.
