@@ -1063,3 +1063,44 @@ You do not have to declare all kind of Access right. First of all all modificati
 - If the **Update** access right is not defined then the Create Access Right is used, if this right is not defined then the Read Access right is used.
 
 If the is no fallback defined the the operation is authorized.
+
+## REST Resource for manipulating Entities
+
+### MetaData Entities resources
+
+
+### Data access resources
+
+The AFS resources /data/{type}/* allow to access to the entities values stored in the application. Theses resources manage the access rights to the given entities along with trigger to listeners and the throwing of OSGi Event corresponding to all the implemented operations.
+
+**/data/{type}**
+
+This resource allow to create a new data or to read a list of data from the given entity type.
+
+* HEAD: This method allow to check the availability of this entity, and if the Entity define a modification date storage zone (e.g. with the metadata UPDATECOL), then it may be used with the conditional headers [If-Modified-Since](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Modified-Since) or [If-Unmodified-Since](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Unmodified-Since).
+* POST: This method allow to create a new item. The result of this operation may be 
+* PUT: Is a synonym of the POST method for this resource.
+* GET: This method allow to select a list of data from the given Entity. If the Entity define a modification date storage zone, the the response Header lastModification is set to the actual most recent modification date of the selected items. This method accept the following parameters:
+  * criteria: Define the selection condition to get the list of items.
+* DELETE: This method allow to delete a list of items based on a given conditional selection. This method access the following parameters:
+  * criteria: Define the selection condition to get the list of items to delete.
+  * harddelete: if set to true, the deletion operation will ignore the soft-deletion facility declared by the Entity.
+
+**/data/{type}/{id}**
+
+This resource allow to access to a explicitly set of items, identified by their internal ID. Basically one item is acceded at a time but you may access to multiple items at the same time by listing the id separated by a plus sign (e.g. a GET method call to /data/user/1+2+3 will return the three users with Id 1, 2 and 3).
+
+* HEAD: This method allow to check the availability of the given items entity, and if some of them exist and their Entity define a modification date storage zone, then it may be used with the conditional headers [If-Modified-Since](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Modified-Since) or [If-Unmodified-Since](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Unmodified-Since).
+* PUT: This method allow to modify an existing set of items.
+* DELETE: This method
+* POST: is a synonym of the PUT Method for this resource.
+
+**/data/{type}/{id}/{link}**
+
+
+**/data/{type}/{id}/{link}/{lid}**
+
+
+**/data/{type}/{id}/{ext}**
+
+Some other extension may be added to specifix entities, just like the "Binary file attachment" service which define for the entities that declared it a resource /data/{type}/{id}/bin allowing to manage one or more files attached to the given item.
