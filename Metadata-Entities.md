@@ -1068,20 +1068,40 @@ If the is no fallback defined the the operation is authorized.
 
 ### MetaData Entities resources
 
+The following web-services allow to download all the MataData Eneieites definitions, including public Metadata and rights access definitions.
+
+* GET /metadata : retrieve all the entities definitions.
+* GET /metadata/{type} : only retrieve the entity definition corresponding to the given type.
 
 ### Data access resources
 
 The AFS resources /data/{type}/* allow to access to the entities values stored in the application. Theses resources manage the access rights to the given entities along with trigger to listeners and the throwing of OSGi Event corresponding to all the implemented operations.
 
+All methods of theses web-service accept a parameter named "user_subtitude_to". Only usable in the query part of the URL, this parameter allow a User possessing the corresponding access right (N°3) to perform an operation in the name of another user. The value of this parameter may be a user identifier number or this identifier prefixed by the user type, for instance "user/12".
+
 **/data/{type}**
 
 This resource allow to create a new data or to read a list of data from the given entity type.
 
-* HEAD: This method allow to check the availability of this entity, and if the Entity define a modification date storage zone (e.g. with the metadata UPDATECOL), then it may be used with the conditional headers [If-Modified-Since](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Modified-Since) or [If-Unmodified-Since](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Unmodified-Since).
-* POST: This method allow to create a new item. The result of this operation may be 
+* HEAD: This method allow to check the availability of this entity, and if the Entity define a modification date storage zone (e.g. with the metadata UPDATECOL), then it may be used with the conditional headers [If-Modified-Since](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Modified-Since) or [If-Unmodified-Since](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Unmodified-Since). The HEAD method support all the same parameters than the GET method described below. 
+* POST: This method allow to create a new item. The parameter of the payload are the attributes codes and their values to set in the new item. The result of this operation may be one of the following HTTP Code:
+  * 404: The requested entity is not currently available on the server.
+  * 401: The requesting user is not identifier.
+  * 415: The request mediatype is not suppoerted, theses resource only support JSON, XML, XSD and HTML representations.
+  * 500: A post traitment operation has failed the creation has been cancelled.
+  * 403: The modification of data is forbidden because this entity is read-only or the operation right condition is not validated.
+  * 400: Some mandatory attributes are missing from the parameters or some pre-creation tests have failed.
+  * 200: The creation operation is successful, return the created object, with its unique Identifier which must be used in next calls.
 * PUT: Is a synonym of the POST method for this resource.
 * GET: This method allow to select a list of data from the given Entity. If the Entity define a modification date storage zone, the the response Header lastModification is set to the actual most recent modification date of the selected items. This method accept the following parameters:
-  * criteria: Define the selection condition to get the list of items.
+  * attributes: List the attributes to return in the result of the query, the attributes codes must be separated with white space (or in an array for JSON payload). This parameter accept reference line of attributes. By default only the attributes declared as "listable" will be returned.
+  * orders: List the attribute used to order the result of the request. Each attribute code may be preceded by an exclamation mark (!) to reverse the order.
+  * distincts: if true only distincts results will be returned.
+  * pagestart: Used for pagination of results, the index if the first element of the list to return, zero is the first one. See also pagecount.
+  * offset: this parameter is a synonym of pagestart.
+  * pagecount: Used for pagination of results, the maximal number of elements to return, use -1 for unlimited. See also pagestart.
+  * limit: Used for pagination of results, the maximal number of elements to return, use -1 for unlimited. See also pagestart.
+  * criteria: Define the selection condition to get the list of items, see [Search Criteria](Metadata-Entities#search-criteria-representation) for details.
 * DELETE: This method allow to delete a list of items based on a given conditional selection. This method access the following parameters:
   * criteria: Define the selection condition to get the list of items to delete.
   * harddelete: if set to true, the deletion operation will ignore the soft-deletion facility declared by the Entity.
@@ -1090,8 +1110,11 @@ This resource allow to create a new data or to read a list of data from the give
 
 This resource allow to access to a explicitly set of items, identified by their internal ID. Basically one item is acceded at a time but you may access to multiple items at the same time by listing the id separated by a plus sign (e.g. a GET method call to /data/user/1+2+3 will return the three users with Id 1, 2 and 3).
 
-* HEAD: This method allow to check the availability of the given items entity, and if some of them exist and their Entity define a modification date storage zone, then it may be used with the conditional headers [If-Modified-Since](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Modified-Since) or [If-Unmodified-Since](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Unmodified-Since).
-* PUT: This method allow to modify an existing set of items.
+Instead of using internal identifier (ID) to select the item to access, if the corresponding entity define a "code" attribute, you may use these code values. You can still pass multiples code at the came type using the plus sign.
+
+* HEAD: This method allow to check the availability of the given items entity, and if some of them exist and their Entity define a modification date storage zone, then it may be used with the conditional headers [If-Modified-Since](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Modified-Since) or [If-Unmodified-Since](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Unmodified-Since). The HEAD method support all the same parameters than the GET method described below.
+* GET: This method allow to list the content of the designated items. 
+* PUT: This method allow to modify an existing set of items. 
 * DELETE: This method
 * POST: is a synonym of the PUT Method for this resource.
 
