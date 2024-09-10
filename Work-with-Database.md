@@ -19,6 +19,13 @@ Where:
 
 So, for instance, a database definition file applied to the third version of the database, that should be executed in a second phase, and specific to the PostgreSQL **must** be named: **/META-INF/database/V3_1_pg.sql**
 
+**Notes and recommendations:**
+
+* Each new modification (for a new release) must be included in a new version of the SQL file. So, for instance if somewhere there is a version 2 of the SQL script and you create a new bundle including SQL modification, you will have to put a version 3 of the file in this bundle. **It is recommended to put also two empty script file, version 1 and 2, in this bundle** to ensure the continuity on the SQL versioning, even if these scripts are empty.
+* With the same idea, if you have to create a database specific script, you should also create a generic SQL file with the same version in this bundle.
+
+So for instance, If you create a new bundle requiring a dedicate modification in the H2 database (not applicable in PostgreSQL), and the current version of your database was PRODUCT3.sql. You will have to create a PRODUCT4_h2.sql with your modification in it, but you should also include emprty SQL scripts: PRODUCT4.sql, PRODUCT3.sql, PRODUCT2.sql, PRODUCT1.sql and PRODUCT0.sql in this bundle.
+
 ### Database Versioning
 
 To manage the Database update, the versioning information of the database structure must be included into the database itself. The AFS database management add a dedicated table, named **ARCADDBV** to the the database definitions:
@@ -116,7 +123,7 @@ For "link" tables, i.e. the table which implement an AFS Matadata Link, declare 
 The views are the most difficult object to declare in a generic SQL code.  Here are some advises to produce Views declaration the most compatible between supported databases.
 
 - Identify the selected columns and use aliases to avoid names collisions.
-- PostgreSQL does not support the ROWNUM()  function of H2, you have to use ROW_NUMBER() OVER(ORDER BY *COL_ID*) instead and create 2 sql script (one for h2 and another one for postgreSQL).
+- **PostgreSQL** does not support the ROWNUM()  function of H2, you have to use ROW_NUMBER() OVER(ORDER BY *COL_ID*) instead and create 2 sql script (one for h2 and another one for postgreSQL).
 - Inline tables must be declared using the VALUES SQL structure:  
     ```sql
     select ID, VAL from ( values (0, 'NO'), (1, 'YES') ) as X ( ID, VAL)
@@ -125,6 +132,11 @@ The views are the most difficult object to declare in a generic SQL code.  Here 
     ```sql
     select ID, VAL from table ( "ID" int = row (0, 1), "VAL" varchar = row ('NO', 'YES') )
     ```
+- **H2 database** may require to recompile a view if one of the table used by the wiew is modified in the same JDBC session. So if an instruction use a view (for instance a view depending from another one), and if in a previous SQL script one of the tables used by this view has been altered then you will have to move this instruction into an h2 scpecific SQL script and preced it by a instruction:
+    ```sql
+    alter view MYVIEW recompile;
+    ```
+
 
 **Data declarations**
 
