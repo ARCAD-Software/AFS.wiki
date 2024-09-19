@@ -169,6 +169,8 @@ In the XML representation of all criteria, any XML attribute may be replaced by 
 
 In JSON and the XML attributes commonly named "attribute" may be shortened in "a", "secondAttribute" in "sa", "value" in "v" and "casesensitive" is "case" or even "cs". So the previous example is also equivalent to the representation ``` <equals a="code" v="zzz"/> ```.
 
+JSON format is case insensitive, which means that any criteria name or parameter may be written in any combination of lowercase or uppercase letters. Moreover the JSON format add a lot of shorten keywords. For instance all in Link related criteria name the "link" word may be shortened as "l", then "linkequals" may be written "lequals". All order operator like "greaterthan" or "greaterstrict" may be shortened in "gt" or "gs"...
+
 ### Composed Criteria
 
 Theses operators allow to logically combine other criteria to produce complex conditions.
@@ -284,7 +286,7 @@ If the attributes values are comparable as string of characters, then the boolea
 
 * java: [AttributeEqualsCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/AttributeEqualsCriteria.java)
 * XML: ``` <equalsattributes attribute="x" secondAttribute="y" /> ```
-* JSON: ``` { "equalsattributes": { "attribute": "x", "secondAttribute": "y" } } ```
+* JSON: ``` { "equalsattributes": { "attribute": "x", "secondattribute": "y" } } ``` or in short  ``` { "eqa": { "a": "x", "sa": "y" } } ```
 * Textual: ``` x = y ```
 
 **lowerAttributes**
