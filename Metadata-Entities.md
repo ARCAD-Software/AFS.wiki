@@ -289,26 +289,26 @@ If the attributes values are comparable as string of characters, then the boolea
 * JSON: ``` { "equalsattributes": { "attribute": "x", "secondattribute": "y" } } ``` or in short  ``` { "eqa": { "a": "x", "sa": "y" } } ```
 * Textual: ``` x = y ```
 
-**lowerAttributes**
+**lowerstrictAttributes**
 
 Test the values of the two attributes, and validate that the value of the first attributes is strictly lower to the value of the second one.
 
 The parameter "secondAttribute" define the second Entity attribute to be used to perform the test. Just like the "attribute" parameter it may be a reference line, but this criteria does not allow to use a link code in any of the used reference lines, yet.
 
 * java: [AttributeLowerCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/AttributeLowerCriteria.java)
-* XML: ``` <lowerAttributes attribute="x" secondAttribute="y" /> ```
-* JSON: ``` { "lowerAttributes": { "attribute": "x", "secondAttribute": "y" } } ```
+* XML: ``` <lowerstrictAttributes attribute="x" secondAttribute="y" /> ```
+* JSON: ``` { "lowerstrictAttributes": { "attribute": "x", "secondAttribute": "y" } } ```
 * Textual: ``` x < y ```
 
-**lowerEqualsAttributes**
+**lowerthanAttributes**
 
 Test the values of the two attributes, and validate that the value of the first attributes is lower or equals to the value of the second one.
 
 The parameter "secondAttribute" define the second Entity attribute to be used to perform the test. Just like the "attribute" parameter it may be a reference line, but this criteria does not allow to use a link code in any of the used reference lines, yet.
 
 * java: [AttributeLowerOrEqualsCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/AttributeLowerOrEqualsCriteria.java)
-* XML: ``` <lowerEqualsAttributes attribute="x" secondAttribute="y" /> ```
-* JSON: ``` { "lowerEqualsAttributes": { "attribute": "x", "secondAttribute": "y" } } ```
+* XML: ``` <lowerthanAttributes attribute="x" secondAttribute="y" /> ```
+* JSON: ``` { "lowerthanAttributes": { "attribute": "x", "secondAttribute": "y" } } ```
 * Textual: ``` x <= y ```
 
 **isnull**
@@ -384,7 +384,7 @@ The parameter "casesensitive" define if the test must be case sensitive or not. 
 * java: [StartCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/StartCriteria.java)
 * XML: ``` <starts attribute="x" value="..." casesensitive="true" /> ```
 * JSON: ``` { "starts": { "attribute: "x", "value": "..." } } ```
-* Textual: ``` x %= 0 ```
+* Textual: ``` x !: 0 ```
 
 **ends**
 
@@ -397,7 +397,7 @@ The parameter "casesensitive" define if the test must be case sensitive or not. 
 * java: [EndCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/EndCriteria.java)
 * XML: ``` <ends attribute="x" value="..." /> ```
 * JSON: ``` { "ends": { "attribute: "x", "value": "..." } } ```
-* Textual: ``` x =% 0 ```
+* Textual: ``` x :! 0 ```
 
 **contains**
 
@@ -410,7 +410,7 @@ The parameter "casesensitive" define if the test must be case sensitive or not. 
 * java: [ContainCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/ContainCriteria.java)
 * XML: ``` <contains attribute="x" value="..." /> ```
 * JSON: ``` { "contains": { "attribute: "x", "value": "..." } } ```
-* Textual: ``` x %% 0 ```
+* Textual: ``` x : 0 ```
 
 **before**
 
@@ -560,16 +560,6 @@ The parameter "beforeminuts" define the minutes to compare with (from 0 to 59) a
        '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M] 
 ```
 
-
-
-
-
-
-
-
-
-
-
 ### Links testing
 
 **linkto**
@@ -577,150 +567,245 @@ The parameter "beforeminuts" define the minutes to compare with (from 0 to 59) a
 Test that the relative entity, or the entity referenced through the given attribute is linked to a unique given element (ID).
 This criteria can provide multiples identical, duplicated, results.
 
-**Note that the negation of this criteria** is not the common meaning of "Not linked to" 
-it does not return all the data not linked to the given element ID, but the data linked to other elements, 
-this include any data which may be linked with the designated element but which is also linked to another 
-one, and exclude any data with no link at all.
+**Note that the negation of this criteria** is not the common meaning of "Not linked to" it does not return all the data not linked to the given element ID, but the data linked to other elements, this include any data which may be linked with the designated element but which is also linked to another one, and this exclude any data with no link at all.
 
-The parameter "linkCode" can be a line of references, a list of codes separated by periods. The first code 
-in the line must be an attribute of the original entity and all subsequent codes must follow 
-the references of the previous code.
-
-In all cases the last code in the line must be the code of an association (link).
-
-If the "attribute" is used then the link is relative to the attribute value. 
-The attribute must be a reference and the "linkcode" is then relative to the 
-attribute type.
-
-The parameter "attribute" define the Entity attribute to be used to perform the test. This parameter is optional, if 
-omitted the test is performed against the relative entity. This reference line can not include other link code in it.
+The parameter "linkCode" is required and is apply to the entity referenced by the optional "attribute" parameter. By default the link must be defined in the selected entity. The reference line defined by the "attribute" parameter can not include another link code.
 
 The parameter "id" define the internal ID of the linked element.
 
 * java: [LinkCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/LinkCriteria.java)
-* XML: ``` <linkto code="y" attribute="x" id="0" /> ```
-* JSON: ``` { "linkto": { "code": "y", "attribute": "x", "id": 0 } } ```
+* XML: ``` <linkto linkCode="y" attribute="x" id="0" /> ```
+* JSON: ``` { "linkto": { "linkCode": "y", "attribute": "x", "id": 0 } } ```
 * Textual: ``` x -> y = 0 ```
 
 **unlinkto**
 
-Tests for the absence of a link with the designated element. This condition is validated if there is no link with the targeted element, this is verified if the referenced one is not linked to any data or if it is linked to any other elements.
+Tests for the absence of a link with the designated element. This condition is validated if there is no link with the targeted element, this is verified if the referenced one is not linked to any data or if it is linked to any other elements. See the above criteria **linkto** for details.
 
-The parameter "linkCode" can be a line of references, a list of codes separated by periods. The first code in the line must be an attribute of the original entity and all subsequent codes must follow the references of the previous code. In all cases the last code in the line must be the code of an association (link). If the "attribute" is used then the link is relative to the attribute value. 
-
-The parameter "attribute" define the Entity attribute to be used to perform the test. This parameter is optional, if 
-omitted the test is performed against the relative entity. it may be a reference line, but this reference line can not include any link code.
+The parameter "linkCode" is required and is apply to the entity referenced by the optional "attribute" parameter. By default the link must be defined in the selected entity. The reference line defined by the "attribute" parameter can not include another link code.
 
 The parameter "id" define the internal ID of the non linked element.
 
-The attribute must be a reference and the "linkcode<" is then relative to the attribute type.
-
-* java: 
+* java: [UnlinkCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/UnlinkCriteria.java)
 * XML: ``` <unlinkto code="c" attribute="x" id="0" /> ```
 * JSON: ``` { "unlinkto": { "code": "c", "attribute": "x", "id": 0 } } ```
 * Textual: ``` x !> c = 0 ```
 
 **linkequals**
 
-Perform an equality test through a linked entity. This allow to select element which are linked to 
-any other element which validate the equality.
+Perform an equality test through a linked entity. This allow to select element which are linked to any other elements which validate the equality.
 
-The parameter "reference" define the Entity to be used to perform the test.
-This "name" may be a reference line, a list of attributes names separated with dot, where the
-first name is an attribute from the relative entity, and all following ones are issued from the
-entities in relation with each other. In the end the entity tested here is the actual value of the
-last attribute in the reference line.
+The parameter "reference" is optional it define the Entity to be used to perform the test. It may be a reference line, but it can not include any other link code.
 
-The parameter "linkCode" define the link code of an association (link).
-If the "reference" parameter is used then the link is relative to this attribute value. 
-The attribute must be a reference and the "linkcode" is then relative to the 
-attribute type.
+The mandatory parameter "linkCode" define the link code of an association. If the "reference" parameter is used then the link is relative to the referenced entity.
 
-The parameter "attribute" define the attribute to be used to perform the equality test. This attribute must correspond to one of 
-the targeted entity of the used link.
-This "attribute" may be a reference line, a list of attributes names separated with dot, where the
-first name is an attribute from the relative entity, and all following ones are issued from the
-entities in relation with each other. In the end the value tested here is the actual value of the
-last attribute in the reference line.
+The parameter "attribute" is also optional, if define the attribute to be used to perform the equality test. This attribute must correspond to targeted entity through the used link. It may be a reference line but it can not include another link code.
 
-The parameter "value" define the constant value used to perform the equality test.
+The parameter "value" define the constant value used to perform the equality test. If the "value" parameter is not used the parameter "secondAttribute" may define another attribute relative to the selected entity (i.e. not to the entity targeted by the link !). It may be a reference line, but it can not include any other link code. If define this is the value of the "secondAttribute" which will be compared against the value of the "attribute".
 
+At last if the compared value are strings of character the boolean parameter "casesensitive" may be used to state if the comparison must be sensitive the the characters case.
+
+* java: [LinkEqualCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/LinkEqualCriteria.java)
 * XML: ``` <linkequals reference="r" linkCode="c" attribute="x" value="0" /> ```
 * JSON: ``` { "linkequals": { "reference": "r", "linkCode": "c", "attribute": "x", "value": "..." } } ```
 * Textual: ``` r -> c x = "..." ```
 
+**linkstarts**
+
+Test if the value of an attribute start with the given prefix, through a linked entity. This allow to select elements which are linked to any other element which validate the equality.
+
+The parameter "reference" is optional it define the Entity to be used to perform the test. It may be a reference line, but it can not include any other link code.
+
+The mandatory parameter "linkCode" define the link code of an association. If the "reference" parameter is used then the link is relative to the referenced entity.
+
+The parameter "attribute" is also optional, if define the attribute to be used to perform the test. This attribute must correspond to targeted entity through the used link. It may be a reference line but it can not include another link code.
+
+The parameter "value" define the constant value used to perform the equality test.
+
+The boolean parameter "casesensitive" may be used to state if the comparison must be sensitive the the characters case or not. The default value is case insensitive.
+
+* java: [LinkStartCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/LinkStartCriteria.java)
+* XML: ``` <linkstarts reference="r" linkCode="c" attribute="x" value="0" /> ```
+* JSON: ``` { "linkstarts": { "reference": "r", "linkCode": "c", "attribute": "x", "value": "..." } } ```
+* Textual: ``` r -> c x !: "..." ```
+
+**linkends**
+
+Test if the value of an attribute ends with the given suffix, through a linked entity. This allow to select elements which are linked to any other element which validate the equality.
+
+The parameter "reference" is optional it define the Entity to be used to perform the test. It may be a reference line, but it can not include any other link code.
+
+The mandatory parameter "linkCode" define the link code of an association. If the "reference" parameter is used then the link is relative to the referenced entity.
+
+The parameter "attribute" is also optional, if define the attribute to be used to perform the test. This attribute must correspond to targeted entity through the used link. It may be a reference line but it can not include another link code.
+
+The parameter "value" define the constant value used to perform the equality test.
+
+The boolean parameter "casesensitive" may be used to state if the comparison must be sensitive the the characters case or not. The default value is case insensitive.
+
+* java: [LinkEndCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/LinkEndCriteria.java)
+* XML: ``` <linkends reference="r" linkCode="c" attribute="x" value="0" /> ```
+* JSON: ``` { "linkends": { "reference": "r", "linkCode": "c", "attribute": "x", "value": "..." } } ```
+* Textual: ``` r -> c x :! "..." ```
+
+**linkcontains**
+
+Test if the value of an attribute conains with the given sub-string, through a linked entity. This allow to select elements which are linked to any other element which validate the equality.
+
+The parameter "reference" is optional it define the Entity to be used to perform the test. It may be a reference line, but it can not include any other link code.
+
+The mandatory parameter "linkCode" define the link code of an association. If the "reference" parameter is used then the link is relative to the referenced entity.
+
+The parameter "attribute" is also optional, if define the attribute to be used to perform the test. This attribute must correspond to targeted entity through the used link. It may be a reference line but it can not include another link code.
+
+The parameter "value" define the constant value used to perform the equality test.
+
+The boolean parameter "casesensitive" may be used to state if the comparison must be sensitive the the characters case or not. The default value is case insensitive.
+
+* java: [LinkContainCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/LinkContainCriteria.java)
+* XML: ``` <linkcontains reference="r" linkCode="c" attribute="x" value="0" /> ```
+* JSON: ``` { "linkcontains": { "reference": "r", "linkCode": "c", "attribute": "x", "value": "..." } } ```
+* Textual: ``` r -> c x : "..." ```
+
+**linkgreaterstrict**
+
+Test if the value of an attribute is strictly greater than the given constant value, through a linked entity. This allow to select elements which are linked to any other element which validate the equality.
+
+The parameter "reference" is optional it define the Entity to be used to perform the test. It may be a reference line, but it can not include any other link code.
+
+The mandatory parameter "linkCode" define the link code of an association. If the "reference" parameter is used then the link is relative to the referenced entity.
+
+The parameter "attribute" is also optional, if define the attribute to be used to perform the test. This attribute must correspond to targeted entity through the used link. It may be a reference line but it can not include another link code.
+
+The parameter "value" define the constant value used to perform the equality test.
+
+* java: [LinkGreaterStrictCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/LinkGreaterStrictCriteria.java)
+* XML: ``` <linkgreaterstrict reference="r" linkCode="c" attribute="x" value="0" /> ```
+* JSON: ``` { "linkgreaterstrict": { "reference": "r", "linkCode": "c", "attribute": "x", "value": "..." } } ```
+* Textual: ``` r -> c x : "..." ```
+
+**linkgreaterthan**
+
+Test if the value of an attribute is greater or equals to the given constant value, through a linked entity. This allow to select elements which are linked to any other element which validate the equality.
+
+The parameter "reference" is optional it define the Entity to be used to perform the test. It may be a reference line, but it can not include any other link code.
+
+The mandatory parameter "linkCode" define the link code of an association. If the "reference" parameter is used then the link is relative to the referenced entity.
+
+The parameter "attribute" is also optional, if define the attribute to be used to perform the test. This attribute must correspond to targeted entity through the used link. It may be a reference line but it can not include another link code.
+
+The parameter "value" define the constant value used to perform the equality test.
+
+* java: [LinkGreaterThanCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/LinkGreaterThanCriteria.java)
+* XML: ``` <linkgreaterthan reference="r" linkCode="c" attribute="x" value="0" /> ```
+* JSON: ``` { "linkgreaterthan": { "reference": "r", "linkCode": "c", "attribute": "x", "value": "..." } } ```
+* Textual: ``` r -> c x : "..." ```
+
+
 ### Specific criteria
 
-**idequal**
+**idequals**
 
-Test the internal ID against the given value.
+Test the internal ID of the selected Entity data against the given value.
 
-The parameter "id" (integer) is required and defines a constant numerical, positive, value, representing the internal ID to test.
+The parameter "id" (integer) is required and defines a constant numerical, positive value, representing the internal ID to test.
 
-* XML: ``` <idequal id="0"/> ```
-* JSON: ``` { "idequal": { "id": 0 } } ```
-* Textual: ``` id = 0 ```
+* java: [IdEqualCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/IdEqualCriteria.java)
+* XML: ``` <idequals id="0"/> ```
+* JSON: ``` { "idequals": 0 } ```
+* Textual: ``` @id = 0 ```
+
+**idgreaterstrict**
+
+Test the internal ID of the selected Entity data against the given value.
+
+The parameter "id" (integer) is required and defines a constant numerical, positive value, representing the internal ID to test.
+
+* java: [IdGreaterStrictCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/IdGreaterStrictCriteria.java)
+* XML: ``` <idgreaterstrict id="0"/> ```
+* JSON: ``` { "idgreaterstrict": 0 } ```
+* Textual: ``` @id > 0 ```
+
+**idgreaterthan**
+
+Test the internal ID of the selected Entity data against the given value.
+
+The parameter "id" (integer) is required and defines a constant numerical, positive value, representing the internal ID to test.
+
+* java: [IdGreaterThanCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/IdGreaterThanCriteria.java)
+* XML: ``` <idgreaterthan id="0"/> ```
+* JSON: ``` { "idgreaterthan": 0 } ```
+* Textual: ``` @id >= 0 ```
+
+**idlowerstrict**
+
+Test the internal ID of the selected Entity data against the given value.
+
+The parameter "id" (integer) is required and defines a constant numerical, positive value, representing the internal ID to test.
+
+* java: [IdLowerStrictCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/IdLowerStrictCriteria.java)
+* XML: ``` <idlowerstrict id="0"/> ```
+* JSON: ``` { "idlowerstrict": 0 } ```
+* Textual: ``` @id < 0 ```
+
+**idlowerthan**
+
+Test the internal ID of the selected Entity data against the given value.
+
+The parameter "id" (integer) is required and defines a constant numerical, positive value, representing the internal ID to test.
+
+* java: [IdLowerThanCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/IdLowerThanCriteria.java)
+* XML: ``` <idlowerthan id="0"/> ```
+* JSON: ``` { "idlowerthan": 0 } ```
+* Textual: ``` @id <= 0 ```
 
 **hasright**
 
 Test if the current, or the given, user possess the given access Right number.
 
-The parameter "attribute" if used define the Entity attribute to be used to perform the test. It must 
-refer to an "user" entity element.
+The parameter "attribute" may be a reference line but it can not include a link code. This is an optional parameter if the tested entity is the "User" entity. If not this is a required parameter, representing an attribute which **is** an User. The special "." indicate that this test is performed on the currently connected user, this option is independent from the actual tested entity.
 
-This "attribute" may be a reference line, a list of attributes names separated with dot, where the
-first name is an attribute from the relative entity, and all following ones are issued from the
-entities in relation with each other. In the end the value tested here is the actual value of the
-last attribute in the reference line.
+The parameter "right" (integer) defines the access Right number (ID) to test. The list of the list of defined rights on the platform can be acceded through the web-service : /data/right
 
-The parameter "right" (integer) defines the access Right number (ID) to test.
+The parameter "param" (integer) can be used in combination with a specific access right using a parameter value, the test will be a success if and only if the user possess the corresponding right with this parameter value.
 
-The parameter "param" (integer) can be used with a access right using a parameter value, the test will be a success if and only if the user possess the corresponding right with this parameter value.
-
-* XML: ``` <hasright attribute="x" right="0" param="0"/> ```
-* JSON: ``` { "hasright": { "attribute": "x", "right": 0, "param": 0 } } ```
-* Textual: ``` x -> 0:0 ```
+* XML: ``` <hasright attribute="." right="0" param="0"/> ```
+* JSON: ``` { "hasright": { "attribute": ".", "right": 0, "param": 0 } } ```
+* Textual: ``` . -> 0:0 ```
 
 **currentuser**
 
-Compares the value of an attribute of the element to select to the value of an attribute of the current user, or, failing that, to the ID of the current user.
-If used when the current user is not accessible this condition returns false.
-
-The optional parameter "userAttribute" defines which user attribute will be compared to the attribute to test. 
-If no attribute (USER) is specified then the identifier of the current user will be compared.
-This "attribute" may be a reference line, a list of attributes names separated with dot, where the
-first name is an attribute from the <strong>user</strong> entity, and all following ones are issued from the
-entities in relation with each other. In the end the value tested here is the actual value of the
-last attribute in the reference line.
+Compares the value of an attribute of the element to select to the value of an attribute of the current user, or, failing that, to the ID of the current user. If the current user is not accessible then this condition returns false.
 
 The parameter "attribute" define the Entity attribute to be used to perform the test.
-This "attribute" may be a reference line, a list of attributes names separated with dot, where the
-first name is an attribute from the relative entity, and all following ones are issued from the
-entities in relation with each other. In the end the value tested here is the actual value of the
-last attribute in the reference line.
 
+The optional parameter "userAttribute" defines which user attribute will be compared to the attribute to test. 
+If no "userAttribute" is specified then the integer identifier of the current user will be compared to the value of the specified "attribute".
+
+Both "attribute" and "userattribute" may be references line, but no Link code may be used in these references. The value of this attribute must be an integer or a reference to another data (i.e. an integer too).
+
+The optional "linkCode" parameter, if used than the test will be performed against the given link, this link must target the entity represented by "userattribute" or by default to the User entity. If the "attribute" parameter is used than this is the value of this parameter which will be used a source of this link.
+
+For instance, If an Entity "Issue" allow to define an attribute reference line "reporter.client" referencing the Client entity of the User who reported the issue. If the Client entity define a link named "employees" targeting the User(s) which are member of this organisation then the following criteria will select all the issues where the current is an employee of the same client than the issue reporter:
+
+``` <currentuser linkCode="employees" attribute="reporter.client" /> ```
+
+* java: [CurrentUserCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/CurrentUserCriteria.java)
 * XML: ``` <currentuser userAttribute="x" attribute="y"/> ```
 * JSON: ``` { "currentuser": { "userAttribute": "x", "attribute": "y" } } ```
 * Textual: ``` current user.x = y ```
 
 **changed**
 
-Test if the referenced element has been changed during the given interval of time. The "before" and "after" parameters are optionals, if ommited the current time will be used.
+Test if the referenced element has been changed during the given interval of time. The "before" and "after" parameters are optionals, if omitted the current time will be used. The "attribute" parameter may be a reference line, but no link code may be included if the line.
 
-
-Note that all the date are expressed in GMT time zone.
-
-The parameter "attribute" define the Entity attribute to be used to perform the test.
-This "attribute" may be a reference line, a list of attributes names separated with dot, where the
-first name is an attribute from the relative entity, and all following ones are issued from the
-entities in relation with each other. In the end the value tested here is the actual value of the
-last attribute in the reference line.
+All date are expressed in GMT time zone.
 
 The parameter "before" define an absolute date constant used as the higher limit of the instant interval. If the other parameter are used this date will be altered.
 
 The parameter "after" define an absolute date constant used as the lower limit of the instant interval. If the other parameter are used this date will be altered.
 
-If the parameter "trunc" is true then only the Date part of the instant will be tested (the Time part will be ignored).
+If the boolean parameter "trunc" is true then only the Date part of the instant will be tested (the Time part will be ignored).
 
 The parameter "afteryears" define the year to compare with as the lower limit of the instant interval. If a "after" parameter is specified then this parameter define a time shift, positive or negative, from the given date.
 
@@ -742,11 +827,12 @@ The parameter "beforehours"define the hours to compare with (from 0 to 23) as th
 
 The parameter "beforeminuts" define the minutes to compare with (from 0 to 59) as the higher limit of the instant interval. If a "before" parameter is specified then this parameter define a time shift, positive or negative, from the given date.
 
+* java: [ChangedCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/ChangedCriteria.java)
 * XML: 
 ```xml
  <changed attribute="x" trunc="true" 
           after="1970-01-01T00:00:00.0000Z"
-          afteryears="1" aftermonths="2" afterdays="3" afterhours="4" afterminuts="5"
+          afteryears="1" aftermonths="-2" afterdays="3" afterhours="-4" afterminuts="5"
           before="1970-01-01T00:00:00.0000Z"
           beforeyears="1" beforemonths="2" beforedays="3" beforehours="4" beforeminuts="5" /> 
 ```
@@ -756,9 +842,9 @@ The parameter "beforeminuts" define the minutes to compare with (from 0 to 59) a
                 "trunc": "true", 
                 "after": "1970-01-01T00:00:00.0000Z", 
                 "afteryears": 1,
-                "aftermonths": 2, 
+                "aftermonths": -2, 
                 "afterdays": 3, 
-                "afterhours": 4, 
+                "afterhours": -4, 
                 "afterminuts": 5,
                 "before": "1970-01-01T00:00:00.0000Z", 
                 "beforeyears": 1,
@@ -776,28 +862,26 @@ The parameter "beforeminuts" define the minutes to compare with (from 0 to 59) a
 
 **deleted**
 
-Test if the referenced element is deleted (using soft deletion).
+Test if the referenced element is deleted (i.e. test if this element is using soft deletion). The "attribute" parameter is optional, if it is used it must refer an Entity supporting soft deletion. No Link code may be used in the reference line.
 
-The parameter "attribute" define the Entity attribute to be used to perform the test.
-This "name" may be a reference line, a list of attributes names separated with dot, where the
-first name is an attribute from the relative entity, and all following ones are issued from the
-entities in relation with each other. In the end the element tested here is the actual deletion 
-state of the last attribute in the reference line.
-
+* java: [DeletedCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/DeletedCriteria.java)
 * XML: ``` <deleted attribute="x" /> ```
 * JSON: ``` { "deleted": { "attribute": "x" } } ```
 * Textual : ``` !! x ```
 
 **isin**
 
-This condition is used to perform a sub-selection on an already known list of element by listing their internal ID.
+This condition is used to perform a sub-selection on an already known list of elements by listing their internal ID.
 
-The parameter "ids" is the list of Internal IDs of objects to return, each ones separated by comma.
+The mandatory parameter "ids" is the list of Internal IDs of objects to return, each ones separated by comma.
 
 For instance ids = "1,2,3" will only select the object with ID 1, 2 or 3.
 
+Please note that using large list of ID number may cause some performances issues and overload the HTTP limitations. Consider to use the /data/{entity}/{id} web-service which support to select a list of resource using a sum of ids. for instance, a call to ```/data/issue/1+2+3``` is equivalent to ```/data/issue?criteria=<isin ids="1,2,3"/>```
+
+* java: [IdInListCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/IdInListCriteria.java)
 * XML: ``` <isin ids="1,2,3" /> ```
-* JSON: ``` { "isin": { "ids: "1,2,3" } } ```
+* JSON: ``` { "isin": [ 1, 2, 3] } ```
 * Textual : ``` [1, 2, 3] ```
 
 **subst**
@@ -818,18 +902,18 @@ Some reserved code may be used to substitute this condition with the correspondi
 * **_entity_._link_.create**: refer to the create/delete right of the given entity's association link.
 * **_entity_._link_.list**: refer to the delete right of the given entity's association link.
 
+* java: [SubstCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/SubstCriteria.java)
 * XML: ``` <subst code="x" "/> ```
-* JSON: ``` { "subst": { "code": "x" } } ```
-* Textual: ``` #code# ``` 
+* JSON: ``` { "subst": "x" } ```
+* Textual: ``` ##code## ``` 
 
 **pregen**
 
-This condition contain a hard coded condition, which must take into account the mapper syntax and 
-internal constraint. It must be reserved to very specific usages that may not be implemented by any 
-combination of other criteria.
+This condition contain a hard coded condition, which must take into account the mapper syntax and its internal constraints. It must be reserved to very specific usages that may not be implemented by any combination of other criteria.
 
 **Please note, this type of condition is not portable and should only be used locally, for very specific uses.**
 
+* java: [PreGeneratedCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/PreGeneratedCriteria.java)
 * XML: ``` <pregen>...</pregen> ```
 * JSON: ``` { "pregen": "..." } ```
 * Textual: ``` {...} ``` 
