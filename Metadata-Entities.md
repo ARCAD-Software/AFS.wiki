@@ -262,18 +262,18 @@ The two parameters "intval" and "value" are exclusives, "intval" define a numeri
 * XML: ``` <equals attribute="x" intval="0"/> ``` or ``` <equals attribute="x" value="text" casesensitive="false"/> ```
 * JSON: ``` { "equals": { "attribute": "x", "intval": 0, "value": "..." } } ```
 * Textual 1: ``` x == 0 ```
-* Textual 2: ``` x = "..." ```
+* Textual 2: ``` x = "..." ``` (If case insensitive)
 
 **equalsic**
 
-This criteria is a simplificated version of the above **equals** criteria with casesensitive parameter forced to "false". It tests the equality of a constant character string to the value of the designated attribute without taking into account case (difference between upper and lower case letters). Just like the **equals** criteria it support reference line with a link code.
+This criteria is a simplified version of the above **equals** criteria with casesensitive parameter forced to "false". It tests the equality of a constant character string to the value of the designated attribute without taking into account case (difference between upper and lower case letters). Just like the **equals** criteria it support reference line with a link code.
 
 The parameter "value" define the constant value to test against the attribute value.
 
 * java: [EqualICCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/EqualICCriteria.java)
 * XML: ``` <equalsic attribute="x" value="0" /> ```
 * JSON: ``` { "equalsic": { "attribute": "x", "value": "..." } } ```
-* Textual: ``` x === "..." ```
+* Textual: ``` x = "..." ```
 
 **equalsattributes**
 
@@ -287,7 +287,7 @@ If the attributes values are comparable as string of characters, then the boolea
 * java: [AttributeEqualsCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/AttributeEqualsCriteria.java)
 * XML: ``` <equalsattributes attribute="x" secondAttribute="y" /> ```
 * JSON: ``` { "equalsattributes": { "attribute": "x", "secondattribute": "y" } } ``` or in short  ``` { "eqa": { "a": "x", "sa": "y" } } ```
-* Textual: ``` x = y ```
+* Textual: ``` x = y ``` or  ``` x == y ``` if case sensitive
 
 **lowerstrictAttributes**
 
@@ -384,7 +384,7 @@ The parameter "casesensitive" define if the test must be case sensitive or not. 
 * java: [StartCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/StartCriteria.java)
 * XML: ``` <starts attribute="x" value="..." casesensitive="true" /> ```
 * JSON: ``` { "starts": { "attribute: "x", "value": "..." } } ```
-* Textual: ``` x !: 0 ```
+* Textual: ``` x !: 0 ``` or ``` x !:: 0 ``` if sensitive to the case.
 
 **ends**
 
@@ -397,7 +397,7 @@ The parameter "casesensitive" define if the test must be case sensitive or not. 
 * java: [EndCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/EndCriteria.java)
 * XML: ``` <ends attribute="x" value="..." /> ```
 * JSON: ``` { "ends": { "attribute: "x", "value": "..." } } ```
-* Textual: ``` x :! 0 ```
+* Textual: ``` x :! 0 ``` or ``` x ::! 0 ``` if sensitive to the case.
 
 **contains**
 
@@ -410,7 +410,7 @@ The parameter "casesensitive" define if the test must be case sensitive or not. 
 * java: [ContainCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/ContainCriteria.java)
 * XML: ``` <contains attribute="x" value="..." /> ```
 * JSON: ``` { "contains": { "attribute: "x", "value": "..." } } ```
-* Textual: ``` x : 0 ```
+* Textual: ``` x : 0 ``` or ``` x :: 0 ``` if sensitive to the case.
 
 **before**
 
@@ -451,7 +451,8 @@ The parameter "minuts" define the minutes to compare with (from 0 to 59). If a "
                 "minuts": 5 
   }           } 
 ```
-* Textual: ``` x << '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M ```
+* Textual: ``` x <</ '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5n ```
+* Textual2: ``` x <</ '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M ``` if the date is truncated.
 
 **after**
 
@@ -492,7 +493,8 @@ The parameter "minuts" define the minutes to compare with (from 0 to 59). If a "
               "minuts": 5 
  }          } 
 ```
-* Textual: ``` x >> '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M ```
+* Textual1: ``` x >> '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M ```
+* Textual2: ``` x >>/ '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M ``` if the date is truncated.
 
 **between**
 
@@ -554,10 +556,21 @@ The parameter "beforeminuts" define the minutes to compare with (from 0 to 59) a
                 "beforeminuts": 5 
   }          } 
 ```
-* Textual: 
+* Textual1: 
 ```
- x >< ['1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M,
-       '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M] 
+ '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M << x << '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M
+```
+or 
+```
+ '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M >> x >> '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M
+```
+* Textual2: if the date is truncated
+```
+ '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M <</ x <</ '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M
+```
+or 
+```
+ '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M >>/ x >>/ '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M
 ```
 
 ### Links testing
@@ -769,9 +782,9 @@ The parameter "right" (integer) defines the access Right number (ID) to test. Th
 
 The parameter "param" (integer) can be used in combination with a specific access right using a parameter value, the test will be a success if and only if the user possess the corresponding right with this parameter value.
 
-* XML: ``` <hasright attribute="." right="0" param="0"/> ```
-* JSON: ``` { "hasright": { "attribute": ".", "right": 0, "param": 0 } } ```
-* Textual: ``` . -> 0:0 ```
+* XML: ``` <hasright attribute="." right="123" param="0"/> ```
+* JSON: ``` { "hasright": { "attribute": ".", "right": 123, "param": 0 } } ```
+* Textual: ``` . ? 123:0 ```
 
 **currentuser**
 
@@ -793,11 +806,11 @@ For instance, If an Entity "Issue" allow to define an attribute reference line "
 * java: [CurrentUserCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/CurrentUserCriteria.java)
 * XML: ``` <currentuser userAttribute="x" attribute="y"/> ```
 * JSON: ``` { "currentuser": { "userAttribute": "x", "attribute": "y" } } ```
-* Textual: ``` current user.x = y ```
+* Textual: ``` @user x = y ``` or ``` @user x -> c = y ``` 
 
 **changed**
 
-Test if the referenced element has been changed during the given interval of time. The "before" and "after" parameters are optionals, if omitted the current time will be used. The "attribute" parameter may be a reference line, but no link code may be included if the line.
+Test if the referenced element has been changed during the given interval of time. The "before" and "after" parameters are optionals, if omitted the current time will be used. The optional "attribute" parameter may be a reference line, but no link code may be included if the line. If specified the value of the "attribute" must be an Entity using the "updatable" MetaData.
 
 All date are expressed in GMT time zone.
 
@@ -852,12 +865,15 @@ The parameter "beforeminuts" define the minutes to compare with (from 0 to 59) a
                 "beforedays": 3, 
                 "beforehours": 4, 
                 "beforeminuts": 5 
- }          } 
+ }          }
 ```
 * Textual: 
 ```
- x <> ['1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M,
-       '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M] 
+ '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5n << x.@date << '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5n
+```
+or the following to test the currently selected element:
+```
+ '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5n << << '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5n
 ```
 
 **deleted**
@@ -882,7 +898,7 @@ Please note that using large list of ID number may cause some performances issue
 * java: [IdInListCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/IdInListCriteria.java)
 * XML: ``` <isin ids="1,2,3" /> ```
 * JSON: ``` { "isin": [ 1, 2, 3] } ```
-* Textual : ``` [1, 2, 3] ```
+* Textual : ```@id in 1, 2, 3 ```
 
 **subst**
 
@@ -903,9 +919,9 @@ Some reserved code may be used to substitute this condition with the correspondi
 * **_entity_._link_.list**: refer to the delete right of the given entity's association link.
 
 * java: [SubstCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/SubstCriteria.java)
-* XML: ``` <subst code="x" "/> ```
-* JSON: ``` { "subst": "x" } ```
-* Textual: ``` ##code## ``` 
+* XML: ``` <subst code="xxx" /> ```
+* JSON: ``` { "subst": "xxx" } ```
+* Textual: ``` # xxx # ``` 
 
 **pregen**
 
