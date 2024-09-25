@@ -573,6 +573,24 @@ or
  '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M >>/ x >>/ '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M
 ```
 
+**isin**
+
+This condition is used to perform a sub-selection on an already known list of elements by listing their internal ID.
+
+The mandatory parameter "ids" is the list of Internal IDs of objects to return, each ones separated by comma.
+
+If the optional parameter 'attribute" is used, the the test is performed along with the element ID designated by the value of this attribute. This parameter can be a reference line but it can not include link codes in it.
+
+For instance ids = "1,2,3" will only select the object with ID 1, 2 or 3.
+
+Please note that using large list of ID number may cause some performances issues and overload the HTTP limitations. Consider to use the /data/{entity}/{id} web-service which support to select a list of resource using a sum of ids. for instance, a call to ```/data/issue/1+2+3``` is equivalent to ```/data/issue?criteria=<isin ids="1,2,3"/>```
+
+* java: [IdInListCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/IdInListCriteria.java)
+* XML: ``` <isin attribute="x" ids="1,2,3" /> ```
+* JSON: ``` { "isin": [ 1, 2, 3] } ``` or ``` { "isin": { "attribute": "x", "ids": [ 1, 2, 3] } ```
+* Textual : ```@id in 1, 2, 3 ``` or ```x in 1, 2, 3 ```
+
+
 ### Links testing
 
 **linkto**
@@ -884,21 +902,6 @@ Test if the referenced element is deleted (i.e. test if this element is using so
 * XML: ``` <deleted attribute="x" /> ```
 * JSON: ``` { "deleted": { "attribute": "x" } } ```
 * Textual : ``` !! x ```
-
-**isin**
-
-This condition is used to perform a sub-selection on an already known list of elements by listing their internal ID.
-
-The mandatory parameter "ids" is the list of Internal IDs of objects to return, each ones separated by comma.
-
-For instance ids = "1,2,3" will only select the object with ID 1, 2 or 3.
-
-Please note that using large list of ID number may cause some performances issues and overload the HTTP limitations. Consider to use the /data/{entity}/{id} web-service which support to select a list of resource using a sum of ids. for instance, a call to ```/data/issue/1+2+3``` is equivalent to ```/data/issue?criteria=<isin ids="1,2,3"/>```
-
-* java: [IdInListCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/IdInListCriteria.java)
-* XML: ``` <isin ids="1,2,3" /> ```
-* JSON: ``` { "isin": [ 1, 2, 3] } ```
-* Textual : ```@id in 1, 2, 3 ```
 
 **subst**
 
