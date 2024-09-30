@@ -798,7 +798,7 @@ The parameter "attribute" may be a reference line but it can not include a link 
 
 The parameter "right" (integer) defines the access Right number (ID) to test. The list of the list of defined rights on the platform can be acceded through the web-service : /data/right
 
-The parameter "param" (integer) can be used in combination with a specific access right using a parameter value, the test will be a success if and only if the user possess the corresponding right with this parameter value.
+The optional parameter "param" can be used in combination with a specific access right number, its value will be tested against the actual right "param" value. This value could be a integer constant or defined as an attribute reference line, or with the special character ".". If a reference line is used then the corresponding right "param" will have to be equal to the current value of this attribute. If the dot special character is used the the integer value will be the internal ID of the selected entity element.
 
 * XML: ``` <hasright attribute="." right="123" param="0"/> ```
 * JSON: ``` { "hasright": { "attribute": ".", "right": 123, "param": 0 } } ```
