@@ -451,8 +451,9 @@ The parameter "minuts" define the minutes to compare with (from 0 to 59). If a "
                 "minuts": 5 
   }           } 
 ```
-* Textual: ``` x <</ '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5n ```
-* Textual2: ``` x <</ '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M ``` if the date is truncated.
+* Textual: ``` x <</ '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M ```
+* Textual2: ``` x << '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M ``` if the date is not truncated.
+Note: The textual representation of the increments may use the short representation "+1y" or "-1y", or any combination of extended representation "+2years" with or without spaces between the number and the unit, like this "-3 years". The accepted unit names are "y", "yr", "yrs", "year, "years", "m", "mth", "mths", "month", "months", "d", "day", "days", "h", "hr", "hour", "hours", "M", "mn", "mns", "minute", "minutes". They are all case insensitive, except the "M" standing for minutes. In the textual representation, if the same unit is use twice then the incremental values are combined, e.g. "+2y -3 years" is converted in a -1 year increment. The order of the date increments is undefined.
 
 **after**
 
@@ -493,8 +494,9 @@ The parameter "minuts" define the minutes to compare with (from 0 to 59). If a "
               "minuts": 5 
  }          } 
 ```
-* Textual1: ``` x >> '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M ```
-* Textual2: ``` x >>/ '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M ``` if the date is truncated.
+* Textual1: ``` x >>/ '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M ```
+* Textual2: ``` x >> '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M ``` if the date is not truncated.
+Note: The textual representation of the increments may use the short representation "+1y" or "-1y", or any combination of extended representation "+2years" with or without spaces between the number and the unit, like this "-3 years". The accepted unit names are "y", "yr", "yrs", "year, "years", "m", "mth", "mths", "month", "months", "d", "day", "days", "h", "hr", "hour", "hours", "M", "mn", "mns", "minute", "minutes". They are all case insensitive, except the "M" standing for minutes. In the textual representation, if the same unit is use twice then the incremental values are combined, e.g. "+2y -3 years" is converted in a -1 year increment. The order of the date increments is undefined.
 
 **between**
 
@@ -572,6 +574,7 @@ or
 ```
  '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M >>/ x >>/ '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5M
 ```
+Note: The textual representation of the increments may use the short representation "+1y" or "-1y", or any combination of extended representation "+2years" with or without spaces between the number and the unit, like this "-3 years". The accepted unit names are "y", "yr", "yrs", "year, "years", "m", "mth", "mths", "month", "months", "d", "day", "days", "h", "hr", "hour", "hours", "M", "mn", "mns", "minute", "minutes". They are all case insensitive, except the "M" standing for minutes. In the textual representation, if the same unit is use twice then the incremental values are combined, e.g. "+2y -3 years" is converted in a -1 year increment. The order of the date increments is undefined.
 
 **isin**
 
@@ -887,12 +890,25 @@ The parameter "beforeminuts" define the minutes to compare with (from 0 to 59) a
 ```
 * Textual: 
 ```
- '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5n << x.@date << '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5n
+ '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5n << x.@date << '1971-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5n
 ```
 or the following to test the currently selected element:
 ```
- '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5n << << '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5n
+ '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5n << @date << '1971-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5n
 ```
+which is also equivalent to:
+```
+ '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5n << << '1971-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5n
+```
+* Textua2: if the date is truncated:
+```
+ '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5n <</ x.@date <</ '1971-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5n
+```
+or the following to test the currently selected element:
+```
+ '1970-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5n <</ <</ '1971-01-01T00:00:00.0000Z' +1y +2m +3d +4h +5n
+```
+Note: The textual representation of the increments may use the short representation "+1y" or "-1y", or any combination of extended representation "+2years" with or without spaces between the number and the unit, like this "-3 years". The accepted unit names are "y", "yr", "yrs", "year, "years", "m", "mth", "mths", "month", "months", "d", "day", "days", "h", "hr", "hour", "hours", "M", "mn", "mns", "minute", "minutes". They are all case insensitive, except the "M" standing for minutes. In the textual representation, if the same unit is use twice then the incremental values are combined, e.g. "+2y -3 years" is converted in a -1 year increment. The order of the date increments is undefined.
 
 **deleted**
 
