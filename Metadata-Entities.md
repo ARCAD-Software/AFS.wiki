@@ -588,7 +588,7 @@ For instance ids = "1,2,3" will only select the object with ID 1, 2 or 3.
 
 Please note that using large list of ID number may cause some performances issues and overload the HTTP limitations. Consider to use the /data/{entity}/{id} web-service which support to select a list of resource using a sum of ids. for instance, a call to ```/data/issue/1+2+3``` is equivalent to ```/data/issue?criteria=<isin ids="1,2,3"/>```
 
-* java: [IdInListCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/IdInListCriteria.java)
+* java: [InListCriteria](https://github.com/ARCAD-Software/AFS/blob/main/bundles/common/metadata/src/com/arcadsoftware/metadata/criteria/InListCriteria.java)
 * XML: ``` <isin attribute="x" ids="1,2,3" /> ```
 * JSON: ``` { "isin": [ 1, 2, 3] } ``` or ``` { "isin": { "attribute": "x", "ids": [ 1, 2, 3] } ```
 * Textual : ```@id in 1, 2, 3 ``` or ```x in 1, 2, 3 ```
