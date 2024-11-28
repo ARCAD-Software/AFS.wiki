@@ -31,6 +31,8 @@ For example, there is a domain (and mapper) associated with each JDBC DataSource
 
 Generally a single domain is sufficient to manage an application (this is also recommended). But it is quite possible to see several domains cohabiting in the same application.
 
+Aliases may de defined to represent the different domain names used in the application. For instance there is an alias named "X" created for each "JDBC:X" domain. The aliases allow to redirect a domain to another one if, for instance the associated data-source is not present, or if the component defining this entity is assumed to be shared between different application. This is the case for the entities defined in AFS and related to the user management, they are associated to a domain called "userdb" and assumed to be an alias directing to the SQL database containing the User tables. **So it is always a good point to use an non prefixed domain name in the entity declaration to allow the usage of aliases for any reasons.** In other word, if you want to force your entity to be associated to the specific domain you have build and not redirected to any other domain. This is the case for the "right" entity declared by AFS which is associated to the "mem:rights" domain and can not be redirected to any other one.
+
 **Other properties**
 
 In addition to its type, an entity is characterized by a version number which makes it possible to identify the current revision of the entity and a date indicating the date of the last modification of the entity. Each modification of the entity is not necessarily linked to an increment of its version number.
