@@ -8,7 +8,7 @@ Starting from the AFS version 2022.04, the database management is done using a "
 
 The database definition files must me stored into a **database** sub-folder of the **META-INF** folder of any bundle witch is part of the product. You can create an unique SQL file for the whole database management or multiple file, for instance near the corresponding entities.xml files related to, this is up to you, but you should not mix up the files, i.e. if you create a Table in some bundle manage the evolution of this table in the same bundle.
 
-The file name must be build like the following pattern: **PPP*xxx*\[\_*yyy*\]\[\_*dbtype*\].sql**
+The file name must be build like the following pattern: **PPP*xxx*\[\_*dbtype*\]\[\_*yyy*\].sql**
 
 Where:
 
